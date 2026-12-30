@@ -166,7 +166,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .app { min-height: 100vh; display: grid; grid-template-columns: var(--nav-width) minmax(0, 1fr); }
     .sidebar {
       position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; overflow-y: auto;
-      color-scheme: dark; color: #fff; background: var(--sidebar);
+      color-scheme: dark; color: #fff; background: var(--sidebar); scrollbar-width: thin; scrollbar-color: #555b68 var(--sidebar);
     }
     .brand { display: flex; align-items: center; min-height: 52px; padding: 0 9px; border-bottom: 1px solid #363b48; }
     .brand img { display: block; width: 166px; max-width: 100%; height: auto; }
@@ -197,9 +197,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .side-master:has(.side-link[aria-current]) .side-toggle { background: #c24643; }
     .side-toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
-    .side-subnav { display: grid; padding-left: 33px; }
+    .side-subnav { display: grid; padding: 0 4px 0 8px; }
     .side-subnav a { padding: 5px 8px; border-radius: 4px; color: #e0e2e6; font-size: 11px; text-decoration: none; }
-    .side-subnav a:is(:hover, [aria-current]) { background: #363b48; color: #fff; }
+    .side-subnav a:hover { background: #363b48; color: #fff; }
+    .side-subnav a[aria-current] { background: #c24643; color: #fff; }
     .icon { width: 15px; height: 15px; flex: 0 0 15px; fill: currentColor; vertical-align: -.12em; }
     .side-footer { margin-top: auto; padding: 6px 13px; border-top: 1px solid #363b48; color: #b5bac3; font-size: 10px; }
     .workspace { min-width: 0; display: flex; flex-direction: column; }
@@ -266,7 +267,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     td a { white-space: nowrap; font-weight: 650; }
     .detail-row td { background: color-mix(in srgb, var(--raised) 48%, transparent); color: var(--muted); padding-block: .34rem; font-size: .78rem; }
     .detail-row td:first-child { padding-left: 1.65rem; }
-    .table-summary { padding: .6rem 1rem; border-top: 1px solid var(--border); color: var(--muted); font-size: .76rem; }
     .count { color: var(--muted); background: var(--raised); border-radius: 6px; padding: .2rem .5rem; font-size: .74rem; white-space: nowrap; }
     .badge { --tone: var(--muted); display: inline-flex; align-items: center; gap: .36rem; border-radius: 5px; padding: .16rem .43rem; color: var(--tone); background: color-mix(in srgb, var(--tone) 14%, transparent); font-size: .73rem; font-weight: 650; white-space: nowrap; }
     .badge::before { content: ""; background: currentColor; height: 5px; width: 5px; border-radius: 50%; }
@@ -289,13 +289,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .segment { position: absolute; inset-block: 0; border-radius: 2px; background: var(--tone, var(--blue)); }
     .segment:is(:hover,:focus-visible) { filter: brightness(1.22); }
     .timeline-ticks { display: flex; justify-content: space-between; font-size: .68rem; color: var(--muted); padding-top: .25rem; font-variant-numeric: tabular-nums; }
-    .tabs { display: flex; gap: .25rem; overflow-x: auto; padding: .25rem .15rem .45rem; }
-    .tab { padding: .5rem .72rem; white-space: nowrap; color: var(--muted); font-size: .8rem; font-weight: 650; text-decoration: none; border-radius: 7px; }
-    .tab:hover { color: var(--ink); background: var(--raised); }
-    .tab[aria-current] { color: var(--accent); background: var(--accent-bg); }
-    .search { width: min(100%, 255px); }
-    .row-actions { display: flex; gap: .35rem; justify-content: flex-end; }
-    .row-actions .button { min-height: 30px; padding: .24rem .5rem; }
     .footer { color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem 1rem; border-top: 1px solid var(--border); padding: 6px var(--gutter); background: var(--surface); font-size: 10px; }
     dialog { width: min(92vw, 530px); max-height: 86dvh; margin: auto; padding: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); }
     dialog::backdrop { background: #060911aa; }
@@ -321,7 +314,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     @media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
 
-    .main:is([data-screen="consumption"], [data-screen="dashboard-managerial"], [data-screen="lot-detail"], [data-screen="robot-operations"], [data-screen="product-quality"], [data-screen="wms-upload"]) {
+    .main:is([data-screen="consumption"], [data-screen="dashboard-managerial"], [data-screen="lot-detail"], [data-screen="robot-operations"], [data-screen="product-quality"], [data-screen="wms-upload"], [data-screen="master-data"]) {
       --table-stripe: #eceef0;
       --chart-purple: #321fdb;
       --capacity-target: #c33c3f;
@@ -330,7 +323,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       padding: var(--gutter);
       font-size: 12px;
     }
-    [data-theme="dark"] .main:is([data-screen="consumption"], [data-screen="dashboard-managerial"], [data-screen="lot-detail"], [data-screen="robot-operations"], [data-screen="product-quality"], [data-screen="wms-upload"]) {
+    [data-theme="dark"] .main:is([data-screen="consumption"], [data-screen="dashboard-managerial"], [data-screen="lot-detail"], [data-screen="robot-operations"], [data-screen="product-quality"], [data-screen="wms-upload"], [data-screen="master-data"]) {
       --table-stripe: #202a39;
       --chart-purple: #aa99ff;
       --capacity-target: #ff9c9e;
@@ -514,6 +507,52 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .wms-actions .button.primary { background: var(--chart-purple); border-color: var(--chart-purple); color: var(--surface); }
     @media (max-width: 690px) {
       .wms-metrics .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+
+    .master-editor summary { list-style: none; cursor: pointer; }
+    .master-editor summary::-webkit-details-marker { display: none; }
+    .master-editor-title { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+    .master-editor[open] summary > .icon { transform: rotate(180deg); }
+    .master-editor summary:focus-visible { outline-offset: -2px; }
+    .master-form-grid { display: grid; gap: 5px 14px; }
+    .master-form-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .master-field-column { display: grid; gap: 5px; align-content: start; min-width: 0; }
+    .master-stack .master-field {
+      display: grid; grid-template-columns: minmax(104px, 23%) minmax(0, 1fr); gap: 8px; align-items: center;
+    }
+    .master-field > span:first-child { overflow-wrap: anywhere; }
+    .master-control {
+      display: grid; grid-template-columns: 29px minmax(0, 1fr) auto; align-items: stretch; min-width: 0;
+      border: 1px solid var(--border); border-radius: 4px; overflow: hidden;
+    }
+    .master-control:focus-within { outline: 2px solid var(--blue); outline-offset: 1px; }
+    .master-field-icon, .master-unit { display: grid; place-items: center; color: var(--muted); background: var(--raised); }
+    .master-field-icon { border-inline-end: 1px solid var(--border); }
+    .master-field-icon .icon { position: static; width: 13px; height: 13px; }
+    .master-stack .master-control :is(input, select) { border: 0; border-radius: 0; outline: 0; height: 100%; }
+    .master-stack .master-control input[readonly] { color: var(--muted); background: var(--raised); }
+    .master-unit { border-inline-start: 1px solid var(--border); padding-inline: 6px; white-space: nowrap; }
+    .master-extra { margin-top: 8px; color: var(--muted); }
+    .master-extra summary { font-size: 10.5px; cursor: pointer; }
+    .master-editor .master-extra summary { list-style: revert; }
+    .master-editor .master-extra summary::-webkit-details-marker { display: revert; }
+    .master-extra .master-field-column { margin-top: 5px; }
+    .master-editor-actions { padding: 6px 11px; border-top: 1px solid var(--border); background: color-mix(in srgb, var(--raised) 28%, var(--surface)); }
+    .master-stack .button { min-height: 25px; padding: 2px 7px; border-radius: 4px; font-size: 11px; }
+    .master-stack .button.primary { background: var(--chart-purple); border-color: var(--chart-purple); color: var(--surface); }
+    .master-editor-actions .button.danger { border-color: var(--red); }
+    .master-dashboard table { min-width: max(420px, calc(var(--master-columns, 1) * 95px + 60px)); table-layout: fixed; }
+    .master-dashboard thead tr:last-child th { padding-block: 2px; }
+    .master-dashboard :is(th, td):last-child { width: 65px; text-align: center; }
+    .master-dashboard td { overflow-wrap: anywhere; }
+    .master-record-actions { display: flex; justify-content: center; }
+    .master-stack .master-record-actions .button { min-width: 26px; min-height: 21px; padding: 0; border-radius: 4px 0 0 4px; }
+    .master-stack .master-record-actions .button.danger { background: #c33c3f; border-color: #c33c3f; color: #fff; border-radius: 0 4px 4px 0; }
+    .master-record-actions .button:hover { filter: brightness(.88); }
+    .master-record-actions .icon { width: 12px; height: 12px; flex-basis: 12px; }
+    @media (max-width: 760px) {
+      .master-form-columns { grid-template-columns: minmax(0, 1fr); }
     }
 
     .lot-tools { justify-content: flex-end; gap: 6px 10px; }
@@ -870,6 +909,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             ]
           ]
         },
+        "packer": { "label": "Packer", "columns": ["Packer Name"], "rows": [["SMS A"], ["SMS B"]] },
         "line-capacity": {
           "label": "Kapasitas Line",
           "columns": [
@@ -991,7 +1031,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       "product-quality": { date: sampleDate, line: "" },
       "wms-upload": { date: "2026-12-16", line: "", status: "" },
     };
-    const masterQueries = {};
+    const masterTables = {};
+    let masterEditIndex = null;
     const seededRejects = {
       [demo.lots[0].id]: [demo.sampleReject],
       [demo.lots[1].id]: [["—", "—", "Shift 2", sampleDate, 24, "Reject awal", "—"]],
@@ -999,7 +1040,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const saved = readState();
     const state = {
       theme: ["dark", "light", "auto"].includes(saved.theme) ? saved.theme : "light",
-      master: saved.master ?? Object.fromEntries(Object.entries(demo.categories).map(([id, category]) => [id, category.rows])),
+      master: Object.fromEntries(Object.entries(demo.categories).map(([id, category]) =>
+        [id, saved.master?.[id] ?? category.rows])),
       rejects: saved.rejects ?? seededRejects,
       wms: saved.wms ?? demo.wms,
       lastUpload: saved.lastUpload ?? "2026-12-16 06:05 WIB",
@@ -1224,7 +1266,77 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return records.filter((cells) => terms.every((term, index) => !term || normalizeSearch(cells[index]).includes(term)));
     }
 
+    const lineMetrics = [
+      { label: "Speed", index: 2, unit: "shot/min" },
+      { label: "Lane", index: 3, unit: "Lane" },
+      { label: "Efficiency", index: 4, unit: "%" },
+      { label: "Yield", index: 6, unit: "%", optional: true },
+      { label: "Working Time", index: 7, unit: "hour/day", optional: true },
+    ];
+    const masterForms = {
+      area: { twoColumns: true, fields: [
+        { label: "Code", index: 0 }, { label: "Name", index: 1 }, { label: "Plant", index: 2 },
+        { label: "Storage Location", index: 3 }, { label: "DB Site", index: 4 },
+      ] },
+      line: { fields: [
+        { label: "Area", index: 0, source: "area" }, { label: "Line Code", index: 1 }, { label: "Line Name", index: 2 },
+      ] },
+      "robot-line": { twoColumns: true, fields: [
+        { label: "Robot", index: 0 }, { label: "PLC Model", index: 1 }, { label: "MQTT Topic", index: 2 },
+        { label: "Line", index: 3, source: "line", suggested: true },
+      ] },
+      "product-group": { twoColumns: true, fields: [
+        { label: "Product Code", column: "Code", index: 0 }, { label: "Product Name", index: 1 },
+      ] },
+      packer: { fields: [{ label: "Packer Name", index: 0 }] },
+      "line-capacity": {
+        twoColumns: true,
+        fields: [{ label: "Line Name", column: "Line", index: 0, source: "line" }, ...lineMetrics],
+        additional: [{ label: "SKU", index: 1, optional: true }, { label: "Target Ctn/Hour", index: 5, optional: true }],
+      },
+      sku: {
+        twoColumns: true,
+        fields: [
+          { label: "SKU", index: 0 }, { label: "Packer", index: 6, source: "packer", optional: true },
+          { label: "Weight/Sachet", index: 7, unit: "g/sachet", optional: true },
+          { label: "Weight/Carton", index: 5, unit: "kg/carton" },
+          { label: "Line", index: 8, source: "line", optional: true },
+          ...lineMetrics.map(({ label, unit, index }) => ({ label, unit, derived: index })),
+        ],
+        additional: [
+          { label: "Nama SKU", index: 1, optional: true }, { label: "Grouping", index: 2, optional: true },
+          { label: "Material Carton", index: 3, optional: true }, { label: "Pcs/Carton", index: 4, optional: true },
+        ],
+      },
+      "alarm-code": { twoColumns: true, fields: [
+        { label: "Code Alarm", column: "Code", index: 0 }, { label: "Description", index: 1 }, { label: "Category", index: 2 },
+      ] },
+      "reject-reason": { fields: [{ label: "Description Reject", index: 0 }] },
+      "goods-recipient": { fields: [
+        { label: "SAP ID", column: "SAP ID (Master Recipe)", index: 0 }, { label: "Recipient", column: "Recipient Name", index: 1 },
+      ] },
+    };
+    const masterEditIcon = '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" d="m3 10-.7 3.7L6 13l7-7-3-3zm5.8-5.8 3 3"/></svg>';
+    const masterDeleteIcon = '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" d="M3 4h10M6 4V2.5h4V4M4.5 4l.5 9h6l.5-9M7 7v3m2-3v3"/></svg>';
+
+    function masterTableOptions() {
+      const { fields } = masterForms[activeEntry];
+      const label = `Tabel ${demo.categories[activeEntry].label}`;
+      return masterTables[activeEntry] ??= {
+        id: "master-table", page: 1, size: 10, label,
+        columns: [...fields.map((field) => field.column ?? field.label), "Action"],
+        placeholders: fields.map((field) => `Cari ${field.label.toLocaleLowerCase("id")}…`),
+        queries: fields.map(() => ""),
+        icon: demo.icons["master-data"], tableClass: "master-dashboard",
+      };
+    }
+
+    function pagedOptions(type) {
+      return type === "master" ? masterTableOptions() : dashboardTables[type];
+    }
+
     function dashboardResults(type) {
+      if (type === "master") return masterResults();
       const options = dashboardTables[type];
       const filter = filters.consumption;
       let items;
@@ -1251,6 +1363,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           index >= 4 && index <= 6 ? statusBadge(value) : e(value)), options.numeric);
       }
       if (options.queries && type !== "wms") items = filterDashboardColumns(items, options.queries);
+      return paginateResults(type, options, items, renderRow);
+    }
+
+    function paginateResults(type, options, items, renderRow) {
       const last = Math.max(1, Math.ceil(items.length / options.size));
       options.page = Math.min(options.page, last);
       const start = (options.page - 1) * options.size;
@@ -1260,7 +1376,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     function dashboardPagination(type, total, start, end, last) {
-      const { page } = dashboardTables[type];
+      const { page } = pagedOptions(type);
       const button = (text, label, target, disabled) =>
         `<button type="button" data-dashboard-page="${type}" data-page="${target}" aria-label="${label}" title="${label}"${disabled ? " disabled" : ""}>${text}</button>`;
       return `<p role="status">Showing ${total ? start + 1 : 0} to ${end} of ${total} items</p>
@@ -1279,6 +1395,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           return `<th>${select("status", statuses, filters["wms-upload"].status,
             'id="filter-status" data-filter aria-label="Filter status WMS"')}</th>`;
         }
+        if (index >= queries.length) return '<th></th>';
         return `<th>${input(`${type}-${index}`, queries[index], {
           type: "search", attrs: `data-column-filter="${type}" data-column="${index}" aria-label="Cari ${e(heading)}" placeholder="${e(placeholders[index])}"`,
         })}</th>`;
@@ -1287,7 +1404,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     function dashboardTable(type, actions = "") {
       const { rows, footer } = dashboardResults(type);
-      const { id, size, queries, label, columns, placeholders, numeric, icon, suffix, source, tableClass } = dashboardTables[type];
+      const { id, size, queries, label, columns, placeholders, numeric, icon, suffix, source, tableClass } = pagedOptions(type);
       const headFilters = dashboardFilters(type, columns, placeholders, queries);
       return panel(label, `<div class="dashboard-toolbar">
           <label class="page-size"><span>Showing</span>
@@ -1299,12 +1416,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         ${table(columns, rows, { label, numeric, headFilters })}
         <div class="dashboard-pagination">${footer}</div>`, {
         icon, suffix, actions: actions || (source ? `<span class="source-chip">${e(source)}</span>` : ""),
-        sectionAttrs: `id="${id}" class="panel dashboard-table ${tableClass}"`,
+        sectionAttrs: `id="${id}" class="panel dashboard-table ${tableClass}"${type === "master" ? ` style="--master-columns:${columns.length - 1}"` : ""}`,
       });
     }
 
     function refreshDashboardTable(type) {
-      const section = document.getElementById(dashboardTables[type].id);
+      const section = document.getElementById(pagedOptions(type).id);
       const { rows, footer } = dashboardResults(type);
       section.querySelector("tbody").innerHTML = rows || emptyTableRow(section.querySelectorAll("thead tr:first-child th").length);
       section.querySelector(".dashboard-pagination").innerHTML = footer;
@@ -1608,31 +1725,128 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         ${dashboardTable("wms", `<div class="actions wms-actions" id="wms-actions">${wmsActions(visible)}</div>`)}`;
     }
 
-    function masterTable() {
-      const category = demo.categories[activeEntry];
-      const query = (masterQueries[activeEntry] ?? "").toLocaleLowerCase("id").trim();
-      const results = state.master[activeEntry].map((cells, index) => ({ cells, index }))
-        .filter(({ cells }) => cells.some((cell) => cell.toLocaleLowerCase("id").includes(query)));
-      const rows = results.map(({ cells, index }) => row([...cells.map(e),
-        `<div class="row-actions"><button type="button" class="button" data-action="edit-master" data-row="${index}" aria-label="Edit baris ${index + 1}">Edit</button>
-        <button type="button" class="button danger" data-action="delete-master" data-row="${index}" aria-label="Hapus baris ${index + 1}">Hapus</button></div>`,
-      ], [category.columns.length])).join("");
-      return `${table([...category.columns, "Aksi"], rows, { label: category.label, numeric: [category.columns.length] })}
-        <p class="table-summary">${num(results.length)} dari ${num(state.master[activeEntry].length)} baris</p>`;
+    function skuCapacity(line, sku, name) {
+      if (!line) return [];
+      const matches = state.master["line-capacity"].filter((record) => record[0] === line);
+      return matches.find((record) => record[1] === sku || (name && record[1] === name))
+        ?? matches.find((record) => !record[1]) ?? matches[0] ?? [];
+    }
+
+    function masterText(value, unit) {
+      if (!value) return "—";
+      return unit && /^-?\d+(?:[,.]\d+)?$/.test(value) ? `${value} ${unit}` : value;
+    }
+
+    function masterResults() {
+      const options = masterTableOptions();
+      const { fields } = masterForms[activeEntry];
+      const queries = options.queries.map(normalizeSearch);
+      const items = state.master[activeEntry].map((record, index) => {
+        const capacity = activeEntry === "sku" ? skuCapacity(record[8], record[0], record[1]) : [];
+        const cells = fields.map((field) => masterText(
+          field.derived === undefined ? record[field.index] : capacity[field.derived], field.unit,
+        ));
+        if (activeEntry === "sku" && record[1]) cells[0] += " · " + record[1];
+        return { record, cells, index };
+      }).filter(({ cells }) => queries.every((term, index) => !term || normalizeSearch(cells[index]).includes(term)));
+
+      return paginateResults("master", options, items, ({ record, cells, index }) => {
+        const target = record[0] || String(index + 1);
+        const buttons = `<div class="master-record-actions">
+          <button type="button" class="button primary" data-action="edit-master" data-row="${index}" aria-label="Edit ${e(target)}" title="Edit">${masterEditIcon}</button>
+          <button type="button" class="button danger" data-action="delete-master" data-row="${index}" aria-label="Hapus ${e(target)}" title="Hapus">${masterDeleteIcon}</button>
+        </div>`;
+        return row([...cells.map(e), buttons]);
+      });
+    }
+
+    function masterChoices(source) {
+      const options = state.master[source].map((record) => {
+        if (source === "area") return [record[1], record[1]];
+        if (source === "line") return [record[1], `${record[1]} · ${record[2]}`];
+        return [record[0], record[0]];
+      }).filter(([value]) => value);
+      return [...new Map(options)];
+    }
+
+    function masterField(spec, record, capacity = []) {
+      const { label, index, unit, derived, source, suggested, optional } = spec;
+      const readOnly = derived !== undefined;
+      const name = readOnly ? `capacity${derived}` : `field${index}`;
+      const value = (readOnly ? capacity[derived] : record[index]) ?? "";
+      const required = readOnly || optional ? "" : " required";
+      const placeholder = readOnly ? "Autofill by line" : `${label}…`;
+      let control;
+      if (source && !suggested) {
+        const options = masterChoices(source);
+        if (value && !options.some(([key]) => key === value)) options.push([value, value]);
+        control = select(name, [["", `Pilih ${label}…`], ...options], value, required);
+      } else {
+        const suggestions = suggested ? masterChoices(source) : [];
+        control = input(name, value, {
+          attrs: `maxlength="150" placeholder="${e(placeholder)}"${required}${readOnly ? " readonly" : ""}${suggestions.length ? ` list="master-${name}-choices"` : ""}`,
+        });
+        if (suggestions.length) control += `<datalist id="master-${name}-choices">${suggestions.map(([key, text]) =>
+          `<option value="${e(key)}">${e(text)}</option>`).join("")}</datalist>`;
+      }
+      return `<label class="field master-field"><span>${e(label)}</span>
+        <span class="master-control"><span class="master-field-icon" aria-hidden="true">${areaTag}</span>${control}
+          ${unit ? `<span class="master-unit" aria-hidden="true">${e(unit)}</span>` : ""}</span>
+      </label>`;
     }
 
     function masterData() {
       const category = demo.categories[activeEntry];
-      const tabs = Object.entries(demo.categories).map(([key, entry]) =>
-        `<a class="tab" href="#master-data/${e(key)}"${key === activeEntry ? ' aria-current="page"' : ""}>${e(entry.label)}</a>`).join("");
-      return `<nav class="tabs" aria-label="Kategori Master Data">${tabs}</nav>
-        ${panel(category.label, `<div id="master-table" aria-live="polite">${masterTable()}</div>`, {
-          flush: true,
-          actions: `<div class="actions">
-            ${field("Cari data", input("master-query", masterQueries[activeEntry] ?? "", { type: "search", attrs: 'id="master-search" placeholder="Cari pada kategori ini"' }), "search")}
-            <button class="button primary" data-action="add-master" type="button">+ Tambah</button>
-          </div>`,
-        })}`;
+      const schema = masterForms[activeEntry];
+      const editing = masterEditIndex !== null;
+      const record = editing ? state.master[activeEntry][masterEditIndex] : [];
+      const capacity = activeEntry === "sku" ? skuCapacity(record[8], record[0], record[1]) : [];
+      const split = Math.ceil(schema.fields.length / 2);
+      const groups = schema.twoColumns ? [schema.fields.slice(0, split), schema.fields.slice(split)] : [schema.fields];
+      const fields = groups.map((group) => `<div class="master-field-column">${group.map((spec) =>
+        masterField(spec, record, capacity)).join("")}</div>`).join("");
+      const extra = schema.additional ? `<details class="master-extra"><summary>Data tambahan</summary>
+        <div class="master-field-column">${schema.additional.map((spec) => masterField(spec, record)).join("")}</div></details>` : "";
+      return `<details class="panel master-editor" open>
+        <summary class="panel-heading"><span class="master-editor-title">${masterEditIcon} ${editing ? "Edit" : "Tambah"} ${e(category.label)}</span>${chevron}</summary>
+        <form id="master-form">
+          <div class="panel-body"><div class="master-form-grid${schema.twoColumns ? " master-form-columns" : ""}">${fields}</div>${extra}</div>
+          <div class="actions master-editor-actions">
+            <button type="submit" class="button primary">${editing ? "Simpan Perubahan" : "Simpan"}</button>
+            <button type="button" class="button danger" data-action="reset-master">${editing ? "Batal" : "Reset"}</button>
+          </div>
+        </form>
+      </details>${dashboardTable("master")}`;
+    }
+
+    function updateSkuFields(form) {
+      const capacity = skuCapacity(form.elements.field8.value, form.elements.field0.value, form.elements.field1.value);
+      for (const { index } of lineMetrics) form.elements[`capacity${index}`].value = capacity[index] ?? "";
+    }
+
+    function beginMasterEdit(index = null) {
+      masterEditIndex = index;
+      render();
+      page.querySelector("#master-form .master-field :is(input, select)")?.focus();
+    }
+
+    function saveMaster(form) {
+      const records = state.master[activeEntry];
+      const { fields, additional = [] } = masterForms[activeEntry];
+      const editable = [...fields, ...additional].filter(({ derived }) => derived === undefined);
+      const controls = editable.map(({ index }) => [index, form.elements[`field${index}`]]);
+      const missing = controls.find(([, control]) => control.required && !control.value.trim());
+      if (missing) {
+        missing[1].setCustomValidity("Isi nilai sebelum menyimpan.");
+        missing[1].reportValidity();
+        return;
+      }
+      const record = masterEditIndex === null ? [] : [...records[masterEditIndex]];
+      for (const [index, control] of controls) record[index] = control.value.trim();
+      if (masterEditIndex === null) records.push(record);
+      else records[masterEditIndex] = record;
+      beginMasterEdit();
+      persist(`${demo.categories[activeEntry].label} berhasil disimpan.`);
     }
 
     const views = {
@@ -1649,7 +1863,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <button type="button" class="side-toggle" aria-controls="master-menu" aria-expanded="false" aria-label="Tampilkan kategori Master Data">${chevron}</button>
       </div>
       <div class="side-subnav" id="master-menu" hidden>
-        ${Object.entries(demo.categories).map(([id, category]) => `<a href="#master-data/${id}" data-master-tab="${id}">${e(category.label)}</a>`).join("")}
+        ${Object.keys(masterForms).map((id) => `<a href="#master-data/${id}" data-master-tab="${id}">${e(demo.categories[id].label)}</a>`).join("")}
       </div>`;
     const masterToggle = navigation.querySelector(".side-toggle");
     const masterMenu = document.querySelector("#master-menu");
@@ -1676,14 +1890,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     function render() {
       const [category, label, heading, description] = screens[activeScreen];
-      const title = activeScreen === "lot-detail" ? `${heading} · ${activeEntry}` : heading;
+      const masterLabel = activeScreen === "master-data" ? demo.categories[activeEntry].label : "";
+      const detail = activeScreen === "lot-detail" ? activeEntry : masterLabel;
+      const title = detail ? `${heading} · ${detail}` : heading;
       const breadcrumb = document.querySelector("#breadcrumb");
-      breadcrumb.innerHTML = `<span>${e(category)}</span><span aria-hidden="true">/</span><span>${e(label)}</span>`;
+      const path = masterLabel ? [category, label, masterLabel] : [category, label];
+      breadcrumb.innerHTML = path.map((name) => `<span>${e(name)}</span>`).join('<span aria-hidden="true">/</span>');
       document.title = `${title} | Carton Monitoring`;
       page.dataset.screen = activeScreen;
-      const compact = ["consumption", "dashboard-managerial", "lot-detail", "robot-operations", "product-quality", "wms-upload"].includes(activeScreen);
+      const compact = ["consumption", "dashboard-managerial", "lot-detail", "robot-operations", "product-quality", "wms-upload", "master-data"].includes(activeScreen);
       const sectionClass = compact ? " dashboard-stack" : "";
-      const pageClass = { consumption: " consumption-stack", "lot-detail": " lot-stack", "robot-operations": " robot-stack", "product-quality": " quality-stack", "wms-upload": " wms-stack" }[activeScreen] ?? "";
+      const pageClass = { consumption: " consumption-stack", "lot-detail": " lot-stack", "robot-operations": " robot-stack", "product-quality": " quality-stack", "wms-upload": " wms-stack", "master-data": " master-stack" }[activeScreen] ?? "";
       const headingMarkup = compact ? `<h1 class="visually-hidden" tabindex="-1">${e(title)}</h1>`
         : `<div class="page-heading"><div><h1 tabindex="-1">${e(title)}</h1><p>${e(description)}</p></div></div>`;
       page.innerHTML = `${headingMarkup}<div class="section-stack${sectionClass}${pageClass}">${views[activeScreen]()}</div>`;
@@ -1693,12 +1910,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           (activeScreen === "master-data" && link.dataset.masterTab === activeEntry);
         if (current) link.setAttribute("aria-current", "page");
         else link.removeAttribute("aria-current");
-      }
-      const currentTab = page.querySelector(".tab[aria-current]");
-      if (currentTab) {
-        const tabs = currentTab.parentElement;
-        const tabRight = currentTab.offsetLeft - tabs.offsetLeft + currentTab.offsetWidth;
-        if (tabRight > tabs.clientWidth) tabs.scrollLeft = tabRight - tabs.clientWidth + 6;
       }
     }
 
@@ -1713,6 +1924,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const [route, entry] = location.hash.slice(1).split("/");
       activeScreen = Object.hasOwn(views, route) ? route : "consumption";
       activeEntry = null;
+      masterEditIndex = null;
       if (activeScreen === "lot-detail") activeEntry = demo.lots.find((lot) => lot.id === entry)?.id ?? demo.lots[0].id;
       if (activeScreen === "master-data") {
         activeEntry = Object.hasOwn(demo.categories, entry) ? entry : "area";
@@ -1747,35 +1959,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       (focusTarget && !focusTarget.disabled ? focusTarget : page.querySelector("h1")).focus({ preventScroll: true });
     }
 
-    function masterEditor(index) {
-      const category = demo.categories[activeEntry];
-      const records = state.master[activeEntry];
-      const editing = index !== undefined;
-      const existing = editing ? records[index] : [];
-      const fields = category.columns.map((name, position) => field(name, input(`field${position}`, existing[position] ?? "", {
-        attrs: 'maxlength="150" required',
-      }))).join("");
-      openEditor(`${editing ? "Edit" : "Tambah"} ${category.label}`, `<div class="field-grid">${fields}</div>`, (form) => {
-        const fields = category.columns.map((_, position) => form.elements[`field${position}`]);
-        const blank = fields.find((control) => !control.value.trim());
-        if (blank) {
-          blank.setCustomValidity("Isi nilai sebelum menyimpan.");
-          blank.reportValidity();
-          return;
-        }
-        const newRow = fields.map((control) => control.value.trim());
-        if (editing) records[index] = newRow;
-        else records.push(newRow);
-        closeWithChange(`${category.label} berhasil disimpan.`, '[data-action="add-master"]');
-      });
-    }
-
     function deleteMaster(index) {
       const category = demo.categories[activeEntry];
       const records = state.master[activeEntry];
       openEditor(`Hapus ${category.label}`, `<p>Hapus entri <strong>${e(records[index].filter(Boolean).join(" · "))}</strong>?</p>`, () => {
         records.splice(index, 1);
-        closeWithChange(`${category.label} berhasil dihapus.`, '[data-action="add-master"]');
+        if (masterEditIndex === index) masterEditIndex = null;
+        else if (masterEditIndex !== null && masterEditIndex > index) masterEditIndex--;
+        closeWithChange(`${category.label} berhasil dihapus.`, "#master-form button[type=submit]");
       }, { label: "Hapus", danger: true });
     }
 
@@ -1838,7 +2029,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const pager = event.target.closest("[data-dashboard-page]");
       if (pager) {
         const type = pager.dataset.dashboardPage;
-        const options = dashboardTables[type];
+        const options = pagedOptions(type);
         options.page = Number(pager.dataset.page);
         refreshDashboardTable(type);
         document.querySelector(`#${options.id} .page-buttons [aria-current]`).focus({ preventScroll: true });
@@ -1848,8 +2039,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (!button) return;
       const index = Number(button.dataset.row);
       const actions = {
-        "add-master": () => masterEditor(),
-        "edit-master": () => masterEditor(index),
+        "reset-master": () => beginMasterEdit(),
+        "edit-master": () => beginMasterEdit(index),
         "delete-master": () => deleteMaster(index),
         adjust: editWms,
         upload: simulateWms,
@@ -1866,10 +2057,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       if (control.matches("[data-dashboard-size]")) {
         const type = control.dataset.dashboardSize;
-        dashboardTables[type].size = Number(control.value);
-        dashboardTables[type].page = 1;
+        const options = pagedOptions(type);
+        options.size = Number(control.value);
+        options.page = 1;
         refreshDashboardTable(type);
       }
+      if (activeScreen === "master-data" && activeEntry === "sku" && control.form?.id === "master-form") updateSkuFields(control.form);
       if (control.matches("[data-filter]")) {
         filters[activeScreen][control.name] = control.value;
         if (activeScreen === "consumption") {
@@ -1886,10 +2079,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     page.addEventListener("input", (event) => {
       const control = event.target;
-      if (control.matches("#master-search")) {
-        masterQueries[activeEntry] = control.value;
-        document.querySelector("#master-table").innerHTML = masterTable();
-      }
       if (control.matches("#filter-query")) {
         filters.consumption.query = control.value;
         dashboardTables.lots.page = 1;
@@ -1897,8 +2086,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       if (control.matches("[data-column-filter]")) {
         const type = control.dataset.columnFilter;
-        dashboardTables[type].queries[Number(control.dataset.column)] = control.value;
-        dashboardTables[type].page = 1;
+        const options = pagedOptions(type);
+        options.queries[Number(control.dataset.column)] = control.value;
+        options.page = 1;
         refreshDashboardTable(type);
         if (type === "wms") {
           const visible = wmsRows();
@@ -1906,10 +2096,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           document.querySelector("#wms-actions").innerHTML = wmsActions(visible);
         }
       }
-      if (control.form?.id === "reject-form") control.setCustomValidity("");
+      if (control.form?.id === "reject-form" || control.form?.id === "master-form") control.setCustomValidity("");
     });
 
     page.addEventListener("submit", (event) => {
+      if (event.target.id === "master-form") {
+        event.preventDefault();
+        saveMaster(event.target);
+        return;
+      }
       if (event.target.id !== "reject-form") return;
       event.preventDefault();
       const form = event.target;
