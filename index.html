@@ -282,22 +282,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .legend { gap: .85rem; padding: 0 0 .7rem; color: var(--muted); font-size: .76rem; }
     .legend span { display: inline-flex; gap: .35rem; align-items: center; }
     .chart-scroll { overflow-x: auto; padding: 3px; }
-    .bar-chart { min-width: var(--chart-width, 350px); display: block; width: 100%; height: auto; max-height: 255px; }
-    .bar-chart text { fill: var(--muted); font: 11px "Open Sans", "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; }
-    .grid-line { stroke: var(--border); }
-    .bar { fill: var(--tone, var(--blue)); }
-    .target-line { stroke: var(--red); fill: none; }
     .timeline { min-width: 550px; display: grid; gap: .35rem; }
     .timeline-row { display: grid; grid-template-columns: 145px minmax(0, 1fr); align-items: center; gap: .6rem; }
     .timeline-label { color: var(--muted); font-size: .77rem; }
     .timeline-track { height: 15px; position: relative; border-radius: 3px; background: var(--raised); }
     .segment { position: absolute; inset-block: 0; border-radius: 2px; background: var(--tone, var(--blue)); }
-    .segment:is(:hover,:focus-visible), .bar:is(:hover,:focus-visible) { filter: brightness(1.22); }
+    .segment:is(:hover,:focus-visible) { filter: brightness(1.22); }
     .timeline-ticks { display: flex; justify-content: space-between; font-size: .68rem; color: var(--muted); padding-top: .25rem; font-variant-numeric: tabular-nums; }
-    .metadata { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: .85rem 1.15rem; }
-    .metadata dt { color: var(--muted); font-size: .75rem; }
-    .metadata dd { margin: .15rem 0 0; font-weight: 600; overflow-wrap: anywhere; }
-    .lot-picker { min-width: 180px; }
     .tabs { display: flex; gap: .25rem; overflow-x: auto; padding: .25rem .15rem .45rem; }
     .tab { padding: .5rem .72rem; white-space: nowrap; color: var(--muted); font-size: .8rem; font-weight: 650; text-decoration: none; border-radius: 7px; }
     .tab:hover { color: var(--ink); background: var(--raised); }
@@ -330,50 +321,50 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     @media (prefers-reduced-motion: reduce) { .sidebar { transition: none; } }
 
-    .main[data-screen="consumption"] {
+    .main:is([data-screen="consumption"], [data-screen="dashboard-managerial"], [data-screen="lot-detail"], [data-screen="robot-operations"], [data-screen="product-quality"], [data-screen="wms-upload"]) {
       --table-stripe: #eceef0;
-      --consumption-purple: #321fdb;
-      --consumption-target: #c33c3f;
-      --consumption-grid: #dbdee4;
+      --chart-purple: #321fdb;
+      --capacity-target: #c33c3f;
+      --chart-grid: #dbdee4;
       max-width: none;
       padding: var(--gutter);
       font-size: 12px;
     }
-    [data-theme="dark"] .main[data-screen="consumption"] {
+    [data-theme="dark"] .main:is([data-screen="consumption"], [data-screen="dashboard-managerial"], [data-screen="lot-detail"], [data-screen="robot-operations"], [data-screen="product-quality"], [data-screen="wms-upload"]) {
       --table-stripe: #202a39;
-      --consumption-purple: #aa99ff;
-      --consumption-target: #ff9c9e;
-      --consumption-grid: var(--border);
+      --chart-purple: #aa99ff;
+      --capacity-target: #ff9c9e;
+      --chart-grid: var(--border);
     }
-    .consumption-stack { gap: 13px; }
-    .consumption-stack .panel { border-radius: 4px; }
-    .consumption-stack .panel-body { padding: 8px 11px; }
-    .consumption-stack .panel-heading {
+    .dashboard-stack { gap: 13px; }
+    .dashboard-stack .panel { border-radius: 4px; }
+    .dashboard-stack .panel-body { padding: 8px 11px; }
+    .dashboard-stack .panel-heading {
       min-height: 29px; padding: 4px 11px; background: color-mix(in srgb, var(--raised) 28%, var(--surface));
     }
-    .consumption-stack .panel-heading h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 12px; }
-    .consumption-stack .panel-heading h2 > span { font-weight: 400; }
+    .dashboard-stack .panel-heading h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; font-size: 12px; }
+    .dashboard-stack .panel-heading h2 > span { font-weight: 400; }
     .source-chip { border-radius: 4px; padding: 1px 5px; background: #555b68; color: #fff; font-size: 10px; font-weight: 600; }
     .consumption-stack .filter-grid {
       grid-template-columns: repeat(4, minmax(0, 208px)); align-items: start; gap: 12px; padding: 11px;
     }
-    .consumption-stack .field { gap: 2px; font-size: 10.5px; font-weight: 400; }
-    .consumption-stack :is(input, select) {
+    .dashboard-stack .field { gap: 2px; font-size: 10.5px; font-weight: 400; }
+    .dashboard-stack :is(input, select) {
       width: 100%; min-width: 0; min-height: 25px; padding: 2px 6px; border: 1px solid var(--border);
       border-radius: 3px; color: var(--ink); background-color: var(--surface); font-size: 11px;
     }
-    .consumption-stack input::placeholder { color: var(--muted); }
-    .consumption-stack .area-control:disabled { padding-left: 30px; opacity: 1; background: var(--raised); color: var(--muted); }
+    .dashboard-stack input::placeholder { color: var(--muted); }
+    .dashboard-stack .area-control:disabled { padding-left: 30px; opacity: 1; background: var(--raised); color: var(--muted); }
     .area-field { position: relative; }
     .area-field .icon { position: absolute; left: 8px; top: 24px; color: var(--muted); pointer-events: none; }
     .consumption-stack .filter-note { margin-top: 3px; line-height: 1.35; }
     .consumption-metrics .metric-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
-    .consumption-metrics .metric { border-radius: 4px; padding: 6px 4px; text-align: center; }
+    :is(.consumption-metrics, .utilization-metrics, .lot-metrics, .wms-metrics) .metric { border-radius: 4px; padding: 6px 4px; text-align: center; }
     .consumption-metrics .metric.amber { border-color: #bf9a42; }
-    .consumption-metrics .metric-label { justify-content: center; font-size: 10.5px; font-weight: 400; }
-    .consumption-metrics .metric-label i { display: none; }
-    .consumption-metrics .metric-value { margin-top: 1px; font-size: 18px; letter-spacing: 0; }
-    .consumption-metrics small { margin-top: 0; font-size: 10px; }
+    :is(.consumption-metrics, .utilization-metrics, .lot-metrics, .wms-metrics) .metric-label { justify-content: center; font-size: 10.5px; font-weight: 400; }
+    :is(.consumption-metrics, .utilization-metrics, .lot-metrics, .wms-metrics) .metric-label i { display: none; }
+    :is(.consumption-metrics, .utilization-metrics, .lot-metrics, .wms-metrics) .metric-value { margin-top: 1px; font-size: 18px; letter-spacing: 0; }
+    :is(.consumption-metrics, .utilization-metrics, .lot-metrics, .wms-metrics) small { margin-top: 0; font-size: 10px; }
     .dashboard-table .panel-body { padding: 10px 11px 7px; }
     .dashboard-toolbar, .dashboard-pagination, .page-size, .page-buttons { display: flex; align-items: center; }
     .dashboard-toolbar, .dashboard-pagination { justify-content: space-between; flex-wrap: wrap; gap: 7px; }
@@ -395,15 +386,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .page-buttons :last-child { border-radius: 0 3px 3px 0; border-inline-end: 1px solid var(--border); }
     .page-buttons button:hover:not(:disabled) { background: var(--border); }
     .page-buttons button:disabled { color: var(--muted); opacity: .65; cursor: default; }
-    .page-buttons [aria-current] { background: var(--consumption-purple); color: var(--surface); border-color: var(--consumption-purple); }
+    .page-buttons [aria-current] { background: var(--chart-purple); color: var(--surface); border-color: var(--chart-purple); }
     .dashboard-table table { font-size: 11.5px; }
     .dashboard-table th { font-weight: 700; background: var(--surface); color: var(--ink); }
-    .dashboard-table :is(th, td) { padding: 4px 4px; border-color: var(--consumption-grid); }
+    .dashboard-table :is(th, td) { padding: 4px 4px; border-color: var(--chart-grid); }
     .dashboard-table tbody tr:nth-child(odd) td { background: var(--table-stripe); }
     .dashboard-table tbody tr:hover td { background: var(--raised); }
     .dashboard-table .detail-row td { padding-block: 3px; color: var(--ink); background: var(--surface); font-size: 10.5px; }
     .dashboard-table .detail-row td:first-child { padding-left: 14px; }
-    .dashboard-table td a { color: var(--consumption-purple); font-weight: 400; text-underline-offset: 2px; }
+    .dashboard-table td a { color: var(--chart-purple); font-weight: 400; text-underline-offset: 2px; }
     .dashboard-table .badge { border-radius: 3px; padding: 1px 4px; font-size: 9.5px; }
     .dashboard-table .badge::before { display: none; }
     .dashboard-table .table-scroll { max-width: 100%; }
@@ -412,25 +403,164 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .robot-dashboard :is(td, th) { overflow-wrap: anywhere; }
     .robot-dashboard thead tr:last-child th { padding-block: 2px; }
     .robot-dashboard thead .field span { display: none; }
-    .capacity-chart { min-width: 530px; display: grid; grid-template-columns: 32px minmax(0, 1fr); padding-top: 7px; }
-    .capacity-axis { position: relative; }
-    .capacity-axis span {
-      position: absolute; right: 5px; transform: translateY(-50%); color: var(--muted); font-size: 10px; white-space: nowrap;
+    .production-chart { min-width: 530px; display: grid; grid-template-columns: 32px minmax(0, 1fr); padding-top: 7px; }
+    .production-axis { position: relative; }
+    .production-axis span {
+      position: absolute; right: 5px; transform: translateY(50%); color: var(--muted); font-size: 10px; white-space: nowrap;
     }
-    .capacity-plot { height: 181px; position: relative; border-bottom: 1px solid var(--muted); }
-    .capacity-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-    .capacity-plot line { stroke: var(--consumption-grid); stroke-width: 1; vector-effect: non-scaling-stroke; }
-    .capacity-plot polyline { fill: none; stroke: var(--consumption-target); stroke-width: 1; vector-effect: non-scaling-stroke; }
-    .capacity-bar { position: absolute; bottom: 0; transform: translateX(-50%); background: var(--consumption-purple); }
-    .capacity-bar:hover { filter: brightness(.84); }
+    .production-plot { height: 181px; position: relative; border-bottom: 1px solid var(--muted); }
+    .production-plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .production-plot line { stroke: var(--chart-grid); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .production-plot polyline { fill: none; stroke: var(--capacity-target); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .production-bar { position: absolute; bottom: 0; transform: translateX(-50%); background: var(--bar-color, var(--chart-purple)); }
+    .production-bar:hover { filter: brightness(.84); }
     .capacity-target {
       position: absolute; transform: translate(-50%, 50%); width: 5px; height: 5px; border-radius: 50%;
-      border: 1px solid var(--consumption-target); background: var(--surface);
+      border: 1px solid var(--capacity-target); background: var(--surface);
     }
-    .capacity-hours { grid-column: 2; display: grid; text-align: center; padding-top: 4px; color: var(--muted); font-size: 10px; }
+    .production-hours { grid-column: 2; display: grid; text-align: center; padding-top: 4px; color: var(--muted); font-size: 10px; }
     .capacity-legend { justify-content: center; padding: 4px 0 0; font-size: 10px; }
-    .capacity-legend i { background: var(--consumption-purple); width: 16px; flex-basis: 16px; height: 8px; }
-    .capacity-legend .target-key { background: var(--consumption-target); height: 1px; }
+    .capacity-legend i { background: var(--bar-color, var(--chart-purple)); width: 16px; flex-basis: 16px; height: 8px; }
+    .capacity-legend .target-key { background: var(--capacity-target); height: 1px; }
+
+    .sku-results table { min-width: 690px; table-layout: fixed; font-size: 11.5px; }
+    .sku-results :is(th, td) { padding: 4px 6px; border: 1px solid var(--chart-grid); }
+    .sku-results th { text-align: center; color: #161b22; }
+    .sku-results th:nth-child(1) { width: 25%; background: #e8924a; }
+    .sku-results th:nth-child(2) { width: 14%; background: #2a3a7a; color: #fff; }
+    .sku-results th:nth-child(3) { width: 13%; background: #5ca0e0; }
+    .sku-results th:nth-child(4) { width: 14%; background: #2eb85c; }
+    .sku-results th:nth-child(5) { width: 18%; background: #d9b23f; }
+    .sku-results th:nth-child(6) { width: 16%; background: #e55353; }
+    .sku-results tbody tr:last-child td { border-bottom: 1px solid var(--chart-grid); }
+    .sku-results tfoot { background: var(--table-stripe); font-weight: 700; }
+    .hourly-production .production-chart { min-width: 840px; grid-template-columns: 32px minmax(0, 1fr); padding-top: 0; }
+    .hourly-production .production-plot { height: 197px; }
+    .production-unit { grid-column: 1 / -1; color: var(--muted); font-size: 10px; margin-bottom: 5px; }
+    :is(.machine-utilization, .operation-timeline) {
+      --timeline-interval: calc(100% / 6);
+      --machine-label-width: 99px;
+      --machine-label-gap: 5px;
+      --machine-row-height: 27px;
+    }
+    .utilization-metrics .metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .machine-utilization .field { width: min(100%, 208px); margin-block: 9px 5px; }
+    :is(.machine-utilization, .operation-timeline) .legend { gap: 7px; padding-bottom: 5px; font-size: 10.5px; }
+    :is(.machine-utilization, .operation-timeline) .green { --tone: #2eb85c; }
+    :is(.machine-utilization, .operation-timeline) .amber { --tone: #d9b23f; }
+    :is(.machine-utilization, .operation-timeline) .red { --tone: #e55353; }
+    :is(.machine-utilization, .operation-timeline) .blue { --tone: #3399ff; }
+    :is(.machine-utilization, .operation-timeline) .timeline { min-width: 610px; position: relative; gap: 0; padding-inline-end: 16px; }
+    :is(.machine-utilization, .operation-timeline) .timeline::before {
+      content: ""; position: absolute; pointer-events: none;
+      inset: 0 16px 24px calc(var(--machine-label-width) + var(--machine-label-gap));
+      border-inline: 1px solid var(--chart-grid);
+      background: repeating-linear-gradient(90deg, transparent 0 calc(var(--timeline-interval) - 1px), var(--chart-grid) calc(var(--timeline-interval) - 1px) var(--timeline-interval));
+    }
+    :is(.machine-utilization, .operation-timeline) .timeline-row {
+      grid-template-columns: var(--machine-label-width) minmax(0, 1fr);
+      gap: var(--machine-label-gap); min-height: var(--machine-row-height);
+    }
+    :is(.machine-utilization, .operation-timeline) .timeline-label { font-size: 10.5px; text-align: right; }
+    :is(.machine-utilization, .operation-timeline) .timeline-track { height: 11px; background: transparent; }
+    :is(.machine-utilization, .operation-timeline) .segment { border-radius: 0; }
+    :is(.machine-utilization, .operation-timeline) .timeline-ticks { position: relative; display: block; height: 24px; padding: 0; font-size: 10px; }
+    :is(.machine-utilization, .operation-timeline) .timeline-ticks span { position: absolute; top: 4px; left: var(--tick); transform: translateX(-50%); }
+    .machine-chart-help { color: var(--muted); font-size: 10.5px; margin: 3px 0; }
+
+
+    .robot-stack .filter-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    :is(.quality-stack, .wms-stack) .filter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .quality-dashboard table { min-width: 840px; table-layout: fixed; }
+    .quality-dashboard thead tr:last-child th { padding-block: 2px; }
+    .operation-timeline { --timeline-interval: 25%; }
+    .operation-timeline .neutral { --tone: var(--muted); }
+    .operation-timeline .legend { padding: 4px 0 0; }
+    .robot-chart-help { color: var(--muted); font-size: 10.5px; margin-top: 5px; }
+    .pareto-chart {
+      --bar-color: #ed1818;
+      --capacity-target: #a5222d;
+    }
+    [data-theme="dark"] .pareto-chart { --bar-color: #ff777f; --capacity-target: #ffc8c1; }
+    .pareto-chart .production-chart { min-width: 470px; grid-template-columns: 32px minmax(0, 1fr) 38px; }
+    .pareto-chart .production-plot { height: 190px; }
+    .secondary-axis span { inset-inline: 5px auto; }
+    .pareto-chart .production-unit { display: flex; justify-content: space-between; }
+    .alarm-dashboard table { min-width: 660px; table-layout: fixed; }
+    .alarm-dashboard th:first-child, .alarm-dashboard th:last-child { width: 18%; }
+    .alarm-dashboard th:nth-child(2), .alarm-dashboard th:nth-child(3) { width: 16%; }
+    .alarm-dashboard thead tr:last-child th { padding-block: 2px; }
+    @media (max-width: 610px) {
+      :is(.robot-stack, .quality-stack, .wms-stack) .filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      :is(.quality-stack, .wms-stack) .filter-grid .field:last-child { grid-column: 1 / -1; }
+    }
+
+
+
+    .wms-metrics .metric-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .wms-metrics .metric-value.compact { font-size: 13px; }
+    .wms-dashboard table { min-width: 1040px; table-layout: fixed; }
+    .wms-dashboard thead tr:last-child th { padding-block: 2px; }
+    .wms-dashboard th:nth-child(3) { width: 15%; }
+    .wms-dashboard th:nth-child(4) { width: 13%; }
+    .wms-dashboard th:nth-child(5) { width: 11%; }
+    .wms-dashboard th:nth-child(7) { width: 7%; }
+    .wms-dashboard th:nth-child(8) { width: 6%; }
+    .wms-dashboard th:nth-child(9) { width: 12%; }
+    .wms-dashboard .badge.amber { --tone: var(--green); }
+    .wms-dashboard .badge.neutral { --tone: var(--red); }
+    .wms-actions { gap: 5px; }
+    .wms-actions .button { min-height: 25px; padding: 2px 7px; border-radius: 4px; font-size: 11px; }
+    .wms-actions .button.primary { background: var(--chart-purple); border-color: var(--chart-purple); color: var(--surface); }
+    @media (max-width: 690px) {
+      .wms-metrics .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .lot-tools { justify-content: flex-end; gap: 6px 10px; }
+    .lot-tools .field { display: flex; align-items: center; gap: 6px; }
+    .lot-tools .field span { white-space: nowrap; }
+    .lot-tools select { width: min(210px, 100%); }
+    .lot-stack .button { min-height: 25px; padding: 2px 7px; border-radius: 4px; font-size: 11px; }
+    .lot-stack .button.primary { background: var(--chart-purple); border-color: var(--chart-purple); color: var(--surface); }
+    .lot-metadata { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+    .lot-fields { min-width: 0; margin: 0; }
+    .lot-fields div {
+      display: grid; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); gap: 8px; align-items: start;
+      padding: 4px 4px; border-bottom: 1px solid var(--chart-grid); font-size: 11.5px;
+    }
+    .lot-fields dt { color: var(--muted); }
+    .lot-fields dd { min-width: 0; margin: 0; overflow-wrap: anywhere; }
+    .lot-metrics { margin-top: 7px; }
+    .lot-metrics .metric-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+    .lot-metrics .metric-value { font-size: 16px; }
+    .lot-metrics .badge { vertical-align: 2px; }
+    .lot-stack table { font-size: 11.5px; }
+    .lot-stack :is(th, td) { padding: 4px; border-color: var(--chart-grid); }
+    .lot-stack th { background: var(--surface); color: var(--ink); font-weight: 700; }
+    .lot-stack tbody tr:nth-child(odd) td { background: var(--table-stripe); }
+    .lot-usage table { table-layout: fixed; }
+    .lot-usage th:first-child { width: 28%; }
+    .lot-usage th:nth-child(2) { width: 38%; }
+    .lot-usage :is(th, td) { border: 1px solid var(--chart-grid); }
+    .lot-usage tbody tr:last-child td { border-bottom: 1px solid var(--chart-grid); }
+    .reject-form .field-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 12px; }
+    .reject-form :is(input, select) { min-height: 28px; }
+    .reject-form .actions { margin-top: 8px; }
+    .reject-form p { margin: 6px 0 9px; color: var(--muted); font-size: 10.5px; }
+    .reject-history table { min-width: 580px; }
+    .reject-history td:first-child { white-space: nowrap; }
+    @media (max-width: 920px) {
+      .lot-metrics .metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 650px) {
+      .lot-metadata { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .reject-form .field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lot-tools { justify-content: flex-start; }
+    }
+    @media (max-width: 360px) {
+      .lot-metrics .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     @media (max-width: 1000px) {
       .consumption-metrics .metric-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
@@ -859,7 +989,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       "dashboard-managerial": { date: sampleDate },
       "robot-operations": { date: sampleDate, shift: "Shift 2", line: "" },
       "product-quality": { date: sampleDate, line: "" },
-      "wms-upload": { date: "2026-12-16", status: "" },
+      "wms-upload": { date: "2026-12-16", line: "", status: "" },
     };
     const masterQueries = {};
     const seededRejects = {
@@ -932,12 +1062,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return `<tr><td colspan="${columnCount}">${empty()}</td></tr>`;
     }
 
-    function table(columns, markup, { numeric = [], label, headFilters = "" } = {}) {
+    function table(columns, markup, { numeric = [], label, headFilters = "", footer = "" } = {}) {
       const headings = columns.map((column, index) => `<th scope="col"${numeric.includes(index) ? ' class="number"' : ""}>${e(column)}</th>`).join("");
       return `<div class="table-scroll" role="region" aria-label="${e(label)}" tabindex="0">
         <table aria-label="${e(label)}"><thead><tr>${headings}</tr>${headFilters}</thead><tbody>
           ${markup || emptyTableRow(columns.length)}
-        </tbody></table></div>`;
+        </tbody>${footer ? `<tfoot>${footer}</tfoot>` : ""}</table></div>`;
     }
 
     function row(cells, numeric = []) {
@@ -948,7 +1078,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       note = "", actions = "", flush = false, icon = "", suffix = "", sectionAttrs = 'class="panel"',
     } = {}) {
       return `<section ${sectionAttrs}>
-        <div class="panel-heading"><div><h2>${icon}${e(title)}${suffix ? `<span>${e(suffix)}</span>` : ""}</h2>${note ? `<p>${e(note)}</p>` : ""}</div>${actions}</div>
+        <div class="panel-heading"><div><h2>${icon}${e(title)}${suffix ? ` <span>${e(suffix)}</span>` : ""}</h2>${note ? `<p>${e(note)}</p>` : ""}</div>${actions}</div>
         ${flush ? body : `<div class="panel-body">${body}</div>`}
       </section>`;
     }
@@ -978,20 +1108,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const count = (n, label) => `<span class="count">${num(n)} ${e(label)}</span>`;
     const lotLink = (id) => `<a href="#lot-detail/${e(id)}">${e(id)}</a>`;
 
-    function filterBar({ area = true, shift = false, line = false, status = false, areaLocked = false } = {}) {
+    function filterBar({ area = true, shift = false, line = false, areaLocked = false, showAreaNote = false } = {}) {
       const filter = filters[activeScreen];
       const choice = (label, name, all, options) =>
         field(label, select(name, [["", all], ...options], filter[name], `id="filter-${name}" data-filter`));
       const areaField = areaLocked ? field("Area",
         `${select("area", [["Masako", "Masako"]], "Masako", 'class="area-control" disabled')}${areaTag}
-         <small class="filter-note">Terkunci sesuai akses user login (RBAC per area)</small>`, "area-field")
+         ${showAreaNote ? '<small class="filter-note">Terkunci sesuai akses user login (RBAC per area)</small>' : ""}`, "area-field")
         : field("Area", input("area", "Masako", { attrs: "disabled" }));
       return `<section class="panel" aria-label="Filter"><div class="panel-body field-grid filter-grid">
         ${area ? areaField : ""}
         ${field(areaLocked ? "Tanggal" : "Tanggal produksi", input("date", filter.date, { type: "date", attrs: 'id="filter-date" data-filter' }))}
         ${shift ? choice("Shift", "shift", "Semua shift", shiftOptions) : ""}
         ${line ? choice("Line", "line", "Semua line", lineOptions) : ""}
-        ${status ? choice("Status", "status", "Semua status", optionPairs(["Open", "Closed"])) : ""}
       </div></section>`;
     }
 
@@ -1000,69 +1129,71 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const balance = (lot) => lot.deposit - lot.used - rejectTotal(lot);
     const variance = (lot) => lot.variance === "-" ? "—" : `${num(-100 * balance(lot) / lot.deposit)}%`;
 
-    function barChart(series, { unit, target = [], ceiling, steps = 4, compactLabels = false, tone = "blue", label }) {
-      if (!series.length) return empty();
-      const width = compactLabels ? 920 : 640;
-      const left = 48;
-      const right = width - 16;
-      const top = 12;
-      const bottom = 173;
-      const stepWidth = (right - left) / series.length;
-      const barWidth = Math.min(62, stepWidth * .54);
-      const height = (value) => value * (bottom - top) / ceiling;
-      const plotY = (value) => bottom - height(value);
-      const center = (index) => left + stepWidth * (index + .5);
-      const lines = Array.from({ length: steps + 1 }, (_, index) => {
-        const value = index * ceiling / steps;
-        const y = plotY(value);
-        return `<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" class="grid-line"/>
-          <text x="${left - 8}" y="${y + 4}" text-anchor="end">${num(value)}</text>`;
-      }).join("");
-      const bars = series.map(([name, value], index) => {
-        const caption = `${name} · ${num(value)} ${unit}`;
-        return `<rect class="bar ${tone}" x="${center(index) - barWidth / 2}" y="${plotY(value)}" width="${barWidth}" height="${height(value)}" rx="3" tabindex="0" aria-label="${e(caption)}"><title>${e(caption)}</title></rect>`;
-      }).join("");
-      const labels = series.map(([name], index) =>
-        !compactLabels || index % 2 === 0 || index === series.length - 1
-          ? `<text x="${center(index)}" y="${bottom + 20}" text-anchor="middle">${e(name)}</text>` : "").join("");
-      const points = target.length ? `<polyline class="target-line" stroke-width="2" stroke-dasharray="5 3" points="${target.map((value, index) => `${center(index)},${plotY(value)}`).join(" ")}"/>
-        ${target.map((value, index) => {
-          const caption = `${series[index][0]} · Target ${num(value)} ${unit}`;
-          return `<circle cx="${center(index)}" cy="${plotY(value)}" r="3.5" fill="var(--red)" tabindex="0" aria-label="${e(caption)}"><title>${e(caption)}</title></circle>`;
-        }).join("")}` : "";
-      return `<div class="chart-scroll" tabindex="0" role="region" aria-label="${e(label)}">
-        <svg class="bar-chart" viewBox="0 0 ${width} 206" role="group" aria-label="${e(label)}"${compactLabels ? ' style="--chart-width: 650px"' : ""}>
-        ${lines}${bars}${points}${labels}</svg></div>`;
-    }
-
     const timelineTones = { Running: "green", Idle: "neutral", Stop: "red", "Small Stop": "amber", "Planned Downtime": "blue" };
 
     function legend(items) {
       return `<div class="legend" aria-label="Legenda">${items.map(([label, tone]) => `<span class="${tone}"><i aria-hidden="true"></i>${e(label)}</span>`).join("")}</div>`;
     }
 
-    function timelineChart(series, duration, label) {
+    function timelineChart(series, duration, label, { statuses, legendAfter = false } = {}) {
       if (!series.length) return empty();
-      const items = Object.entries(timelineTones).filter(([status]) => series.some((item) => item.segments.some((segment) => segment[2] === status)));
+      const visibleStatuses = statuses ?? Object.keys(timelineTones).filter((status) =>
+        series.some((item) => item.segments.some((segment) => segment[2] === status)));
+      const items = visibleStatuses.map((status) => [status, timelineTones[status]]);
       const tickCount = duration === 480 ? 5 : 7;
-      const ticks = Array.from({ length: tickCount }, (_, index) => `<span>${clock(index * duration / (tickCount - 1))}</span>`).join("");
+      const ticks = Array.from({ length: tickCount }, (_, index) => {
+        const ratio = index / (tickCount - 1);
+        return `<span style="--tick:${100 * ratio}%">${clock(Math.round(ratio * duration))}</span>`;
+      }).join("");
       const rows = series.map((line) => `<div class="timeline-row">
         <div class="timeline-label">${e(line.label)}</div>
         <div class="timeline-track" aria-label="${e(line.label)}" role="group">${line.segments.map(([start, end, status]) => {
           const title = `${line.label} · ${status} · ${clock(start)}–${clock(end)} · ${end - start} menit`;
           return `<span class="segment ${timelineTones[status]}" style="left:${100 * start / duration}%;width:${100 * (end - start) / duration}%" title="${e(title)}" aria-label="${e(title)}" role="img" tabindex="0"></span>`;
         }).join("")}</div></div>`).join("");
-      return `${legend(items)}<div class="chart-scroll" role="region" aria-label="${e(label)}" tabindex="0">
-        <div class="timeline">${rows}<div class="timeline-row"><span></span><div class="timeline-ticks">${ticks}</div></div></div></div>`;
+      return `${legendAfter ? "" : legend(items)}<div class="chart-scroll" role="region" aria-label="${e(label)}" tabindex="0">
+        <div class="timeline">${rows}<div class="timeline-row"><span></span><div class="timeline-ticks">${ticks}</div></div></div></div>${legendAfter ? legend(items) : ""}`;
     }
 
-    const dashboardTables = {
-      lots: { id: "dashboard-lots", page: 1, size: 10 },
-      robots: { id: "dashboard-robots", page: 1, size: 10, queries: ["", "", "", ""] },
-    };
-    const robotHeadings = ["Robot · line", "Status", "Speed", "Alarm Aktif"];
-    const robotPlaceholders = ["Cari robot & line…", "Cari status…", "Cari speed…", "Cari alarm…"];
     const lotNumbers = [3, 4, 5, 6, 7];
+    const timelineIcon = '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h1v11h11v1H2zm3 2h6v2H5zm3 3h6v2H8zm-3 3h7v2H5z"/></svg>';
+    const alarmIcon = '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" d="M2.8 10.8c.9-1 1.4-2 1.4-4.4a3.8 3.8 0 0 1 7.6 0c0 2.4.5 3.4 1.4 4.4l.4.6H2.4zm3.7 2.1a1.6 1.6 0 0 0 3 0"/></svg>';
+    const wmsColumns = ["Production date", "Material ID", "Material name", "Goods recipient", "No lot", "Weight/Qty", "Adj.", "UoM", "Remark", "Status"];
+    const dashboardTables = {
+      lots: {
+        id: "dashboard-lots", label: "Lot per pallet", page: 1, size: 10,
+        columns: ["Lot · Pallet", "SKU", "Supplier", "Deposit", "Used (total)", "Reject", "Saldo", "Variance", "Status"],
+        numeric: lotNumbers, icon: demo.icons["master-data"], suffix: "(deposit total, rincian used per line)",
+        source: "QR · PLC (dummy) · Input", tableClass: "lot-dashboard",
+      },
+      robots: {
+        id: "dashboard-robots", label: "Status robot", page: 1, size: 10,
+        columns: ["Robot · line", "Status", "Speed", "Alarm Aktif"],
+        placeholders: ["Cari robot & line…", "Cari status…", "Cari speed…", "Cari alarm…"], queries: ["", "", "", ""],
+        icon: demo.icons["robot-operations"], source: "PLC (dummy)", tableClass: "robot-dashboard",
+      },
+      alarms: {
+        id: "operation-alarms", label: "Riwayat alarm", page: 1, size: 10,
+        columns: ["Mulai (WIB)", "Robot", "Kode", "Deskripsi", "Durasi (Menit)"],
+        placeholders: ["Cari waktu…", "Cari robot…", "Cari kode…", "Cari deskripsi…", "Cari durasi…"], queries: ["", "", "", "", ""],
+
+        numeric: [4], icon: alarmIcon, tableClass: "alarm-dashboard",
+      },
+      quality: {
+        id: "quality-inspections", label: "Berat & hasil inspeksi", page: 1, size: 10,
+        columns: ["Robot", "Line", "Weight (kg)", "Tare (kg)", "Weight result", "Camera", "Bottom sealer", "Checked at"],
+        placeholders: ["Cari robot…", "Cari line…", "Cari weight…", "Cari tare…", "Cari status…", "Cari status…", "Cari status…", "Cari waktu…"],
+        queries: ["", "", "", "", "", "", "", ""], numeric: [2, 3], icon: demo.icons["product-quality"],
+        suffix: "per carton", tableClass: "quality-dashboard",
+      },
+      wms: {
+        id: "wms-summary", label: "Summary Daily GI Consumption", page: 1, size: 10,
+        columns: wmsColumns, numeric: [5, 6], icon: demo.icons["wms-upload"], tableClass: "wms-dashboard",
+        placeholders: ["Cari tanggal…", "Cari material ID…", "Cari material…", "Cari penerima…", "Cari lot…", "Cari qty…", "Cari adj.…", "Cari UoM…", "Cari remark…"],
+        queries: Array(9).fill(""),
+      },
+    };
+
     const chevron = '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.3" d="m4 6 4 4 4-4"/></svg>';
     const areaTag = '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.1" d="M2 2.5h5.8l6 5.8-5 5-6.8-6z"/><circle cx="5.1" cy="5.3" r="1"/></svg>';
 
@@ -1084,28 +1215,48 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return [`${robot.id} · ${robot.lines.join(", ")}`, robot.status, robot.speed || "—", robot.alarm || "—"];
     }
 
+    function normalizeSearch(value) {
+      return value.toLocaleLowerCase("id").trim();
+    }
+
+    function filterDashboardColumns(records, queries) {
+      const terms = queries.map(normalizeSearch);
+      return records.filter((cells) => terms.every((term, index) => !term || normalizeSearch(cells[index]).includes(term)));
+    }
+
     function dashboardResults(type) {
-      const filter = filters.consumption;
       const options = dashboardTables[type];
-      const normalize = (value) => value.toLocaleLowerCase("id").trim();
-      let results;
+      const filter = filters.consumption;
+      let items;
+      let renderRow;
       if (type === "lots") {
-        const query = normalize(filter.query ?? "");
-        results = filteredLots(filter).filter((lot) => [lot.id, lot.pallet, lot.sku, lot.supplier].some((value) => normalize(value).includes(query)));
+        const query = normalizeSearch(filter.query ?? "");
+        items = filteredLots(filter).filter((lot) =>
+          [lot.id, lot.pallet, lot.sku, lot.supplier].some((value) => normalizeSearch(value).includes(query)));
+        renderRow = lotRow;
+      } else if (type === "robots") {
+        items = sampleShift(filter) ? demo.robots.filter((robot) => !filter.line || robot.lines.includes(filter.line)).map(robotCells) : [];
+        renderRow = (cells) => row(cells.map((value, index) => index === 1 ? statusBadge(value) : e(value)));
+
+      } else if (type === "alarms") {
+        items = operationAlarms();
+        renderRow = (cells) => row(cells.map(e), options.numeric);
+      } else if (type === "wms") {
+        items = wmsRows();
+        renderRow = (cells) => wmsRow(cells, options.numeric);
       } else {
-        results = sampleShift(filter) ? demo.robots.filter((robot) => (
-          (!filter.line || robot.lines.includes(filter.line)) &&
-          robotCells(robot).every((value, index) => normalize(value).includes(normalize(options.queries[index])))
-        )) : [];
+        const { date, line } = filters["product-quality"];
+        items = date === sampleDate ? demo.quality.filter((inspection) => !line || inspection[1] === line) : [];
+        renderRow = (cells) => row(cells.map((value, index) =>
+          index >= 4 && index <= 6 ? statusBadge(value) : e(value)), options.numeric);
       }
-      const last = Math.max(1, Math.ceil(results.length / options.size));
+      if (options.queries && type !== "wms") items = filterDashboardColumns(items, options.queries);
+      const last = Math.max(1, Math.ceil(items.length / options.size));
       options.page = Math.min(options.page, last);
       const start = (options.page - 1) * options.size;
-      const end = Math.min(start + options.size, results.length);
-      const rows = results.slice(start, end).map((item) => type === "lots" ? lotRow(item) : row(robotCells(item).map((value, index) =>
-        index === 1 ? statusBadge(value) : e(value)))).join("");
-      const footer = dashboardPagination(type, results.length, start, end, last);
-      return { rows, footer };
+      const end = Math.min(start + options.size, items.length);
+      const rows = items.slice(start, end).map(renderRow).join("");
+      return { rows, footer: dashboardPagination(type, items.length, start, end, last) };
     }
 
     function dashboardPagination(type, total, start, end, last) {
@@ -1120,28 +1271,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>`;
     }
 
-    function dashboardTable(type) {
+    function dashboardFilters(type, columns, placeholders, queries) {
+      if (!queries) return "";
+      return `<tr>${columns.map((heading, index) => {
+        if (type === "wms" && heading === "Status") {
+          const statuses = [["", "Semua status"], ...optionPairs(["Open", "Closed"])];
+          return `<th>${select("status", statuses, filters["wms-upload"].status,
+            'id="filter-status" data-filter aria-label="Filter status WMS"')}</th>`;
+        }
+        return `<th>${input(`${type}-${index}`, queries[index], {
+          type: "search", attrs: `data-column-filter="${type}" data-column="${index}" aria-label="Cari ${e(heading)}" placeholder="${e(placeholders[index])}"`,
+        })}</th>`;
+      }).join("")}</tr>`;
+    }
+
+    function dashboardTable(type, actions = "") {
       const { rows, footer } = dashboardResults(type);
-      const { id, size, queries } = dashboardTables[type];
-      const isLot = type === "lots";
-      const label = isLot ? "Lot per pallet" : "Status robot";
-      const columns = isLot ? ["Lot · Pallet", "SKU", "Supplier", "Deposit", "Used (total)", "Reject", "Saldo", "Variance", "Status"] : robotHeadings;
-      const headFilters = isLot ? "" : `<tr>${robotHeadings.map((heading, index) => `<th>
-        ${input(`robot-${index}`, queries[index], { type: "search", attrs: `data-robot-filter="${index}" aria-label="Cari ${e(heading)}" placeholder="${e(robotPlaceholders[index])}"` })}
-      </th>`).join("")}</tr>`;
+      const { id, size, queries, label, columns, placeholders, numeric, icon, suffix, source, tableClass } = dashboardTables[type];
+      const headFilters = dashboardFilters(type, columns, placeholders, queries);
       return panel(label, `<div class="dashboard-toolbar">
           <label class="page-size"><span>Showing</span>
             ${select("page-size", optionPairs(["2", "5", "10", "25"]), String(size), `data-dashboard-size="${type}" aria-label="Jumlah baris ${e(label)}"`)}
             <span>Entries</span>
           </label>
-          ${isLot ? input("query", filters.consumption.query ?? "", { type: "search", attrs: 'id="filter-query" class="lot-search" aria-label="Cari lot" placeholder="Cari lot, pallet, atau SKU"' }) : ""}
+          ${type === "lots" ? input("query", filters.consumption.query ?? "", { type: "search", attrs: 'id="filter-query" class="lot-search" aria-label="Cari lot" placeholder="Cari lot, pallet, atau SKU"' }) : ""}
         </div>
-        ${table(columns, rows, { label, numeric: isLot ? lotNumbers : [], headFilters })}
+        ${table(columns, rows, { label, numeric, headFilters })}
         <div class="dashboard-pagination">${footer}</div>`, {
-        icon: isLot ? demo.icons["master-data"] : demo.icons["robot-operations"],
-        suffix: isLot ? "(deposit total, rincian used per line)" : "",
-        actions: `<span class="source-chip">${isLot ? "QR · PLC (dummy) · Input" : "PLC (dummy)"}</span>`,
-        sectionAttrs: `id="${id}" class="panel dashboard-table ${isLot ? "lot-dashboard" : "robot-dashboard"}"`,
+        icon, suffix, actions: actions || (source ? `<span class="source-chip">${e(source)}</span>` : ""),
+        sectionAttrs: `id="${id}" class="panel dashboard-table ${tableClass}"`,
       });
     }
 
@@ -1152,42 +1310,60 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       section.querySelector(".dashboard-pagination").innerHTML = footer;
     }
 
-    function capacityChart() {
-      const series = demo.cartonHourly;
-      const ceiling = 1800;
+    function columnChart(series, { label, unit, ticks, trend, showUnit = false, overnight = false }) {
+      if (!series.length) return empty();
+      const ceiling = ticks.at(-1);
       const step = 100 / series.length;
-      const ticks = [0, 300, 600, 900, 1200, 1500, 1800];
       const height = (value) => 100 * value / ceiling;
       const center = (index) => step * (index + .5);
-      const caption = (index, name, value) => e(`${series[index][0]} · ${name} ${num(value)} pcs`);
-      const axes = ticks.map((value) => `<span style="bottom:${height(value)}%;transform:translateY(50%)">${value.toLocaleString("en-US")}</span>`).join("");
+      const axes = ticks.map((value) => `<span style="bottom:${height(value)}%">${value.toLocaleString("en-US")}</span>`).join("");
       const lines = ticks.slice(1).map((value) => {
         const y = 100 - height(value);
         return `<line x1="0" x2="100" y1="${y}" y2="${y}"/>`;
       }).join("");
-      const bars = series.map(([, value], index) => {
-        const label = caption(index, "Result carton", value);
-        return `<span class="capacity-bar" style="left:${center(index)}%;height:${height(value)}%;width:${step * .69}%" tabindex="0" role="img" title="${label}" aria-label="${label}"></span>`;
+      const bars = series.map(([name, value], index) => {
+        const timeLabel = overnight && index > 0 && name <= series[0][0] ? `${name} (H+1)` : name;
+        const description = e(`${timeLabel} · ${num(value)} ${unit}`);
+        return `<span class="production-bar" style="left:${center(index)}%;height:${height(value)}%;width:${step * .69}%" tabindex="0" role="img" title="${description}" aria-label="${description}"></span>`;
       }).join("");
-      const points = demo.target.map((value, index) => {
-        const label = caption(index, "Target kapasitas", value);
-        return `<span class="capacity-target" style="left:${center(index)}%;bottom:${height(value)}%" tabindex="0" role="img" title="${label}" aria-label="${label}"></span>`;
-      }).join("");
-      return `<div class="chart-scroll" tabindex="0" role="region" aria-label="Result vs kapasitas per jam">
-        <div class="capacity-chart">
-          <div class="capacity-axis" aria-hidden="true">${axes}</div>
-          <div class="capacity-plot">
+      let trendPlot = "";
+      let secondaryAxis = "";
+      if (trend) {
+        const trendHeight = trend.percent ? (value) => value : height;
+        trendPlot = `
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="${trend.values.map((value, index) => `${center(index)},${100 - trendHeight(value)}`).join(" ")}"/>
+          </svg>
+          ${trend.values.map((value, index) => {
+            const formatted = trend.percent ? `${num(value)}%` : `${num(value)} ${unit}`;
+            const description = e(`${series[index][0]} · ${trend.name} ${formatted}`);
+            return `<span class="capacity-target" style="left:${center(index)}%;bottom:${trendHeight(value)}%" tabindex="0" role="img" title="${description}" aria-label="${description}"></span>`;
+          }).join("")}`;
+        if (trend.percent) {
+          secondaryAxis = `<div class="production-axis secondary-axis" aria-hidden="true">${[0, 25, 50, 75, 100]
+            .map((value) => `<span style="bottom:${value}%">${value}%</span>`).join("")}</div>`;
+        }
+      }
+      return `<div class="chart-scroll" tabindex="0" role="region" aria-label="${e(label)}">
+        <div class="production-chart">
+          ${showUnit ? `<div class="production-unit" aria-hidden="true"><span>${e(unit)}</span>${secondaryAxis ? "<span>Kumulatif</span>" : ""}</div>` : ""}
+          <div class="production-axis" aria-hidden="true">${axes}</div>
+          <div class="production-plot">
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>
-            ${bars}
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <polyline points="${demo.target.map((value, index) => `${center(index)},${100 - height(value)}`).join(" ")}"/>
-            </svg>
-            ${points}
+            ${bars}${trendPlot}
           </div>
-          <div class="capacity-hours" style="grid-template-columns:repeat(${series.length}, 1fr)" aria-hidden="true">${series.map(([time]) => `<span>${e(time)}</span>`).join("")}</div>
+          ${secondaryAxis}
+          <div class="production-hours" style="grid-template-columns:repeat(${series.length}, 1fr)" aria-hidden="true">${series.map(([name]) => `<span>${e(name)}</span>`).join("")}</div>
         </div>
-      </div>
-      <div class="legend capacity-legend" aria-label="Legenda"><span><i aria-hidden="true"></i>Result carton</span><span><i class="target-key" aria-hidden="true"></i>Target kapasitas</span></div>`;
+      </div>`;
+    }
+
+    function capacityChart() {
+      const chart = columnChart(demo.cartonHourly, {
+        label: "Result vs kapasitas per jam", unit: "pcs",
+        ticks: [0, 300, 600, 900, 1200, 1500, 1800], trend: { name: "Target kapasitas", values: demo.target },
+      });
+      return `${chart}<div class="legend capacity-legend" aria-label="Legenda"><span><i aria-hidden="true"></i>Result carton</span><span><i class="target-key" aria-hidden="true"></i>Target kapasitas</span></div>`;
     }
 
     function consumption() {
@@ -1199,7 +1375,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const reject = total(rejectTotal);
       const flagged = lots.filter((lot) => lot.status === "Flagged").length;
       const hold = lots.filter((lot) => lot.status === "Hold").length;
-      return `${filterBar({ shift: true, line: true, areaLocked: true })}
+      return `${filterBar({ shift: true, line: true, areaLocked: true, showAreaNote: true })}
         <section class="panel consumption-metrics" aria-label="Ringkasan konsumsi"><div class="panel-body">${metrics([
           ["Deposit (scan)", deposit, "QR · pcs", "blue"],
           ["Used (robot)", used, "PLC/MQTT (dummy)", "teal"],
@@ -1217,50 +1393,105 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     function managerial() {
-      const hasData = filters["dashboard-managerial"].date === sampleDate;
-      const groups = hasData ? demo.managerial : [];
-      const columns = ["Result production (ton)", "Weight dev. (%)", "OEE direct (%)", "Run time (jam)", "Schedule time (jam)", "Downtime (jam)"];
+      const date = filters["dashboard-managerial"].date;
+      const hasData = date === sampleDate;
+      const groups = hasData ? demo.managerial.slice(0, -1) : [];
       const numeric = [1, 2, 3, 4, 5];
-      return `${filterBar({ area: false })}
-        ${panel("Result per grup SKU", table(columns, groups.map((cells) => row(cells.map(e), numeric)).join(""), { numeric, label: "Result per grup SKU" }), { flush: true })}
-        ${panel("Production Result", barChart(hasData ? demo.tonHourly : [], { unit: "ton", ceiling: 35, steps: 7, compactLabels: true, label: "Ton per jam" }), { note: "Ton per jam · 07:00–07:00 (H+1)" })}
-        ${panel("Machine Utilization", `<div class="section-stack">${metrics([
-          ["Total mesin", hasData ? "11" : "—", "", "blue"], ["Currently running", hasData ? "8" : "—", "", "green"], ["Currently stopped", hasData ? "3" : "—", "", "red"],
-        ])}${timelineChart(hasData ? demo.machineTimeline : [], 1440, "Utilisasi mesin")}</div>`)}`;
-    }
-
-    function operations() {
-      const filter = filters["robot-operations"];
-      const robots = sampleShift(filter) ? demo.robots.filter((robot) => !filter.line || robot.lines.includes(filter.line)) : [];
-      const ids = new Set(robots.map((robot) => robot.id));
-      const alarms = demo.alarms.filter(([, robot]) => ids.has(robot));
-      const history = alarms.map((cells) => row(cells.map(e), [4])).join("");
-      const minutesByCode = new Map();
-      for (const [, , code, , minutes] of alarms) minutesByCode.set(code, (minutesByCode.get(code) ?? 0) + Number(minutes));
-      const pareto = [...minutesByCode].sort((a, b) => b[1] - a[1]);
-      return `${filterBar({ shift: true, line: true })}
-        ${panel("Time chart operation", timelineChart(demo.robotTimeline.filter((line) => ids.has(line.label.split(" ")[0])), 480, "Operasi robot"), { note: "Rentang waktu relatif · 8 jam per shift" })}
-        <div class="split">
-          ${panel("Riwayat alarm", table(["Mulai (WIB)", "Robot", "Kode", "Deskripsi", "Durasi (menit)"], history, { numeric: [4], label: "Riwayat alarm" }), { actions: count(alarms.length, "alarm"), flush: true })}
-          ${panel("Pareto alarm", barChart(pareto, { unit: "menit", ceiling: 20, tone: "red", label: "Durasi alarm per kode" }), { note: "Total durasi alarm per kode" })}
-        </div>`;
-    }
-
-    function quality() {
-      const filter = filters["product-quality"];
-      const inspections = filter.date === sampleDate ? demo.quality.filter(([, line]) => !filter.line || line === filter.line) : [];
-      const passed = inspections.filter((record) => record.slice(4, 7).every((status) => status === "OK")).length;
-      const numeric = [2, 3];
-      const markup = inspections.map((cells) => row(cells.map((value, index) => index >= 4 && index <= 6 ? statusBadge(value) : e(value)), numeric)).join("");
-      return `${filterBar({ line: true })}
-        ${metrics([["Carton diperiksa", num(inspections.length), "Sampel inspeksi", "blue"], ["Lulus", num(passed), "Semua pemeriksaan OK", "green"], ["Perlu tindak lanjut", num(inspections.length - passed), "Minimal satu pemeriksaan NG", "red"]])}
-        ${panel("Berat & hasil inspeksi", table(["Robot", "Line", "Weight (kg)", "Tare (kg)", "Weight result", "Camera", "Bottom sealer", "Checked at"], markup, { numeric, label: "Berat dan hasil inspeksi" }), {
-          actions: count(inspections.length, "carton"), flush: true,
+      const columns = ["RESULT PRODUCTION (TON)", "Weight Dev (%)", "OEE Direct (%)", "Run Time (Hour)", "Schedule Time (Hour)", "Downtime (Hour)"];
+      const summary = table(columns, groups.map((cells) => row(cells.map(e), numeric)).join(""), {
+        label: "Result per grup SKU", numeric,
+        footer: hasData ? row(demo.managerial.at(-1).map(e), numeric) : "",
+      });
+      const production = columnChart(hasData ? demo.tonHourly : [], {
+        label: "Produksi per jam dalam ton", unit: "Ton", ticks: [0, 5, 10, 15, 20, 25, 30, 35], showUnit: true, overnight: true,
+      });
+      const machineTotals = metrics([
+        ["Total Machines", hasData ? demo.machineTimeline.length : "—", ""],
+        ["Currently Running", hasData ? 8 : "—", ""],
+        ["Currently Stopped", hasData ? 3 : "—", ""],
+      ]);
+      const dateField = field("Tanggal", input("date", date, {
+        type: "date", attrs: 'id="filter-date" data-filter aria-label="Tanggal laporan"',
+      }));
+      const statuses = ["Running", "Small Stop", "Stop", "Planned Downtime"];
+      return `${panel("Result", summary, {
+          icon: demo.icons["master-data"], suffix: "per grup SKU", sectionAttrs: 'class="panel sku-results"',
+        })}
+        ${panel("Production Result", production, {
+          icon: demo.icons["dashboard-managerial"], suffix: "(Ton / Hour)", sectionAttrs: 'class="panel hourly-production"',
+          actions: '<span class="source-chip">PLC (dummy) · 07:00–07:00 (H+1)</span>',
+        })}
+        ${panel("Machine Utilization", `<div class="utilization-metrics">${machineTotals}</div>${dateField}
+          ${timelineChart(hasData ? demo.machineTimeline : [], 1440, "Utilisasi mesin dari 00:00 hingga 24:00", { statuses })}
+          ${hasData ? '<p class="machine-chart-help">Arahkan kursor ke segmen untuk melihat status, waktu, dan durasi.</p>' : ""}`, {
+          icon: timelineIcon, suffix: "Chart", sectionAttrs: 'class="panel machine-utilization"',
         })}`;
     }
 
-    function metadata(entries) {
-      return `<dl class="metadata">${entries.map(([name, value]) => `<div><dt>${e(name)}</dt><dd>${e(value || "—")}</dd></div>`).join("")}</dl>`;
+    function operationRobots() {
+      const filter = filters["robot-operations"];
+      return sampleShift(filter) ? demo.robots.filter((robot) => !filter.line || robot.lines.includes(filter.line)) : [];
+    }
+
+    function operationAlarms(robots = operationRobots()) {
+      const ids = new Set(robots.map((robot) => robot.id));
+      return demo.alarms.filter(([, robot]) => ids.has(robot));
+    }
+
+    function alarmPareto(alarms) {
+      const minutesByCode = new Map();
+      for (const [, , code, , duration] of alarms) {
+        minutesByCode.set(code, (minutesByCode.get(code) ?? 0) + Number(duration));
+      }
+      const series = [...minutesByCode].sort((a, b) => b[1] - a[1]);
+      if (!series.length) return empty();
+
+      const total = series.reduce((sum, [, duration]) => sum + duration, 0);
+      const tickStep = Math.max(1, Math.ceil(series[0][1] / 20)) * 5;
+      const tickCount = Math.max(1, Math.ceil(series[0][1] / tickStep));
+      const ticks = Array.from({ length: tickCount + 1 }, (_, index) => tickStep * index);
+      let accumulated = 0;
+      const cumulative = series.map(([, duration]) => {
+        accumulated += duration;
+        return total ? 100 * accumulated / total : 0;
+      });
+      return `${columnChart(series, {
+        label: "Pareto durasi alarm per kode", unit: "menit", ticks, showUnit: true,
+        trend: { name: "Persentase kumulatif", values: cumulative, percent: true },
+      })}<div class="legend capacity-legend" aria-label="Legenda">
+        <span><i aria-hidden="true"></i>Durasi alarm</span><span><i class="target-key" aria-hidden="true"></i>Persentase kumulatif</span>
+      </div>`;
+    }
+
+    function operations() {
+      const robots = operationRobots();
+      const ids = new Set(robots.map(({ id }) => id));
+      const timeline = demo.robotTimeline.filter(({ label }) => ids.has(label.split(" · ")[0]));
+      const timelineHelp = '<p class="robot-chart-help">Waktu relatif dalam satu shift. Arahkan kursor ke segmen untuk melihat status, waktu, dan durasi.</p>';
+      return `${filterBar({ shift: true, line: true, areaLocked: true })}
+        ${panel("Time chart", timelineChart(timeline, 480, "Timeline operasi robot per shift", { legendAfter: true }) + (timeline.length ? timelineHelp : ""), {
+          icon: timelineIcon, suffix: "operation", sectionAttrs: 'class="panel operation-timeline"',
+        })}
+        ${panel("Pareto", alarmPareto(operationAlarms(robots)), {
+          icon: demo.icons["dashboard-managerial"], suffix: "alarm", sectionAttrs: 'class="panel pareto-chart"',
+          actions: '<span class="source-chip">PLC (dummy)</span>',
+        })}
+        ${dashboardTable("alarms")}`;
+    }
+
+    function quality() {
+      return `${filterBar({ line: true, areaLocked: true })}${dashboardTable("quality")}`;
+    }
+
+    const lotIcons = {
+      scan: "<svg class=\"icon\" viewBox=\"0 -459 448 534\" aria-hidden=\"true\"><path d=\"M0 -368Q1 -388 14 -402L14 -402L14 -402Q28 -415 48 -416L144 -416L144 -416Q164 -415 178 -402Q191 -388 192 -368L192 -272L192 -272Q191 -252 178 -238Q164 -225 144 -224L48 -224L48 -224Q28 -225 14 -238Q1 -252 0 -272L0 -368L0 -368ZM64 -352L64 -288L64 -352L64 -288L128 -288L128 -288L128 -352L128 -352L64 -352L64 -352ZM0 -112Q1 -132 14 -146L14 -146L14 -146Q28 -159 48 -160L144 -160L144 -160Q164 -159 178 -146Q191 -132 192 -112L192 -16L192 -16Q191 4 178 18Q164 31 144 32L48 32L48 32Q28 31 14 18Q1 4 0 -16L0 -112L0 -112ZM64 -96L64 -32L64 -96L64 -32L128 -32L128 -32L128 -96L128 -96L64 -96L64 -96ZM304 -416L400 -416L304 -416L400 -416Q420 -415 434 -402Q447 -388 448 -368L448 -272L448 -272Q447 -252 434 -238Q420 -225 400 -224L304 -224L304 -224Q284 -225 270 -238Q257 -252 256 -272L256 -368L256 -368Q257 -388 270 -402Q284 -415 304 -416L304 -416ZM384 -352L320 -352L384 -352L320 -352L320 -288L320 -288L384 -288L384 -288L384 -352L384 -352ZM256 -144Q257 -159 272 -160L336 -160L336 -160Q351 -159 352 -144Q353 -129 368 -128L400 -128L400 -128Q415 -129 416 -144Q417 -159 432 -160Q447 -159 448 -144L448 -48L448 -48Q447 -33 432 -32L368 -32L368 -32Q353 -33 352 -48Q351 -63 336 -64Q321 -63 320 -48L320 16L320 16Q319 31 304 32L272 32L272 32Q257 31 256 16L256 -144L256 -144ZM368 32Q353 31 352 16Q353 1 368 0Q383 1 384 16Q383 31 368 32L368 32ZM432 32Q417 31 416 16Q417 1 432 0Q447 1 448 16Q447 31 432 32L432 32Z\"></path></svg>",
+      edit: "<svg class=\"icon\" viewBox=\"0 -459 512 534\" aria-hidden=\"true\"><path d=\"M410 -217L422 -228L410 -217L422 -228L388 -262L388 -262L326 -324L326 -324L292 -358L292 -358L280 -347L280 -347L258 -324L258 -324L59 -125L59 -125Q43 -109 36 -88L1 33L1 33Q-3 46 7 56Q17 66 31 63L151 27L151 27Q173 21 189 5L388 -194L388 -194L410 -217L410 -217ZM160 -49L151 -26L160 -49L151 -26Q145 -21 138 -19L59 4L59 4L82 -74L82 -74Q85 -81 89 -87L112 -96L112 -96L112 -64L112 -64Q113 -50 128 -48L160 -48L160 -49ZM363 -429L348 -415L363 -429L348 -415L326 -392L326 -392L314 -381L314 -381L348 -347L348 -347L410 -285L410 -285L444 -251L444 -251L455 -262L455 -262L478 -285L478 -285L493 -299L493 -299Q511 -319 511 -345Q511 -370 493 -390L453 -429L453 -429Q434 -448 408 -448Q383 -448 363 -429L363 -429ZM315 -261L171 -117L315 -261L171 -117Q160 -108 149 -117Q139 -129 149 -140L293 -284L293 -284Q304 -293 315 -284Q325 -273 315 -261L315 -261Z\"></path></svg>",
+      save: "<svg class=\"icon\" viewBox=\"0 -459 512 534\" aria-hidden=\"true\"><path d=\"M256 64Q326 63 384 30L384 30L384 30Q442 -4 478 -64Q512 -125 512 -192Q512 -259 478 -320Q442 -380 384 -414Q326 -447 256 -448Q186 -447 128 -414Q70 -380 34 -320Q0 -259 0 -192Q0 -125 34 -64Q70 -4 128 30Q186 63 256 64L256 64ZM369 -239L241 -111L369 -239L241 -111Q224 -97 207 -111L143 -175L143 -175Q129 -192 143 -209Q160 -223 177 -209L224 -162L224 -162L335 -273L335 -273Q352 -287 369 -273Q383 -256 369 -239L369 -239Z\"></path></svg>",
+    };
+
+    function lotMetadata(columns) {
+      return `<div class="lot-metadata">${columns.map((entries) => `<dl class="lot-fields">${entries
+        .map(([label, value]) => `<div><dt>${e(label)}</dt><dd>${e(value ?? "—")}</dd></div>`).join("")}</dl>`).join("")}</div>`;
     }
 
     function lotDetails() {
@@ -1270,71 +1501,111 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const reasons = [...new Set(state.master["reject-reason"].map(([reason]) => reason))];
       const lineIds = lot.lines.map(([line]) => line);
       const log = [...(state.rejects[lot.id] ?? [])].reverse();
-      const options = (values) => [["", "Pilih"], ...optionPairs(values)];
-      const rejectForm = `<form id="reject-form" class="section-stack">
+
+      const lotOptions = demo.lots.map((entry) => [entry.id, `${entry.id} · ${entry.sku}`]);
+      const lotTools = `<div class="actions lot-tools">
+        <a class="button" href="#consumption">← Dashboard</a>
+        ${field("Pilih lot", select("lot", lotOptions, activeEntry, "data-lot"))}
+      </div>`;
+      const identity = lotMetadata([
+        [
+          ["No. Mat SAP (ItemID)", detail["No. Mat SAP (ItemID)"] ?? movement?.[1]],
+          ["Description", detail.Description ?? movement?.[2]],
+          ["Pallet ID", lot.pallet], ["Supplier", lot.supplier], ["Prod. date", detail["Prod. date"]],
+        ],
+        [
+          ["Lot", lot.id], ["Batch vendor", detail["Batch vendor"]],
+          ["Pack qty (deposit)", `${lot.deposit} pcs`], ["Manufacturer", detail.Manufacturer],
+          ["Exp. date", detail["Exp. date"]],
+        ],
+      ]);
+      const scanning = lotMetadata([
+        [
+          ["Line produksi (erector → multi-line)", detail["Line produksi (erector → multi-line)"] ?? lineIds.join(", ")],
+          ["SKU", lot.sku], ["Waktu scan (WIB)", detail["Waktu scan (WIB)"]],
+        ],
+        [
+          ["Goods recipient", detail["Goods recipient"] ?? movement?.[3]],
+          ["Discan oleh", detail["Discan oleh"]], ["Shift scan", detail["Shift scan"] ?? "Shift 2"],
+        ],
+      ]);
+      const lotMetrics = metrics([
+        ["Status lot", statusBadge(lot.status), ""], ["Deposit", lot.deposit, ""],
+        ["Used (semua line)", lot.used, ""], ["Reject", rejectTotal(lot), ""],
+        ["Saldo", balance(lot), ""], ["Variance", e(variance(lot)), ""],
+      ]);
+      const usage = table(["Line", "Robot", "Used"], lot.lines.map(([line, robot, used]) =>
+        row([e(line), e(robot), num(used)], [2])).join(""), { numeric: [2], label: "Pemakaian robot per line" });
+
+      const rejectForm = `<form id="reject-form" class="reject-form" aria-describedby="reject-help">
         <div class="field-grid">
-          ${field("Line", select("line", options(lineIds), lineIds.length === 1 ? lineIds[0] : "", "required"))}
+          ${field("Line", select("line", [["", "Pilih line"], ...optionPairs(lineIds)], lineIds.length === 1 ? lineIds[0] : "", "required"))}
           ${field("Tanggal produksi", input("date", sampleDate, { type: "date", attrs: "required" }))}
           ${field("Shift", select("shift", shiftOptions, "Shift 2", "required"))}
-          ${field("Qty reject (pcs)", input("qty", "", { type: "number", attrs: 'min="1" max="999999" step="1" required' }))}
-          ${field("Alasan reject", select("reason", options(reasons), "", "required"))}
-          ${field("Operator", input("operator", "Operator Masako", { attrs: 'maxlength="70" required' }))}
+          ${field("Qty reject", input("qty", "", { type: "number", attrs: 'min="1" max="999999" step="1" required' }))}
+          ${field("Alasan", select("reason", [["", "Pilih alasan"], ...optionPairs(reasons)], "", "required"))}
+          ${field("Operator", input("operator", "Operator Masako", { attrs: 'placeholder="Nama operator" maxlength="70" required' }))}
         </div>
-        <div class="actions"><button class="button primary" type="submit"${reasons.length ? "" : " disabled"}>Simpan reject</button>
-        <span class="muted small">${reasons.length ? "Untuk shift 3, masukkan tanggal produksi sesuai jadwal." : "Tambahkan alasan reject di Master Data."}</span></div>
+        <div class="actions"><button class="button primary" type="submit"${reasons.length ? "" : " disabled"}>${lotIcons.save}Simpan reject</button></div>
+        <p id="reject-help">${reasons.length ? "Untuk shift 3, gunakan tanggal produksi sesuai jadwal." : "Tambahkan alasan reject di Master Data."}</p>
       </form>`;
-      return `${panel("Identitas material (QR)", metadata([
-          ["Lot", lot.id], ["Pallet ID", lot.pallet], ["SKU", lot.sku], ["Supplier", lot.supplier],
-          ["No. Mat SAP", detail["No. Mat SAP (ItemID)"] ?? movement?.[1]], ["Deskripsi", detail.Description ?? movement?.[2]],
-          ["Batch vendor", detail["Batch vendor"]], ["Manufacturer", detail.Manufacturer],
-          ["Tanggal produksi material", detail["Prod. date"]], ["Tanggal kedaluwarsa", detail["Exp. date"]],
-        ]), { actions: statusBadge(lot.status) })}
-        ${panel("Data scan & saldo lot", `<div class="section-stack">${metadata([
-          ["Line produksi", detail["Line produksi (erector → multi-line)"] ?? lineIds.join(", ")],
-          ["Waktu scan (WIB)", detail["Waktu scan (WIB)"]], ["Goods recipient", detail["Goods recipient"] ?? movement?.[3]],
-          ["Discan oleh", detail["Discan oleh"]], ["Shift scan", detail["Shift scan"] ?? "Shift 2"],
-        ])}${metrics([
-          ["Deposit", num(lot.deposit), "pcs", "blue"], ["Used", num(lot.used), "pcs", "teal"],
-          ["Reject", num(rejectTotal(lot)), "pcs", "red"], ["Saldo", num(balance(lot)), "pcs", "violet"],
-          ["Variance", e(variance(lot)), "", "amber"],
-        ])}</div>`)}
-        ${panel("Pemakaian dari robot per line", table(["Line", "Robot", "Used (pcs)"], lot.lines.map(([line, robot, used]) =>
-          row([e(line), e(robot), num(used)], [2])).join(""), { numeric: [2], label: "Pemakaian robot per line" }), { flush: true })}
-        ${panel("Input reject carton", rejectForm)}
-        ${panel("Riwayat reject", table(["Waktu (WIB)", "Line", "Shift", "Tgl produksi", "Qty", "Alasan", "Oleh"], log.map((cells) =>
-          row(cells.map(e), [4])).join(""), { numeric: [4], label: "Riwayat reject lot" }), { actions: count(log.length, "catatan"), flush: true })}`;
+      const history = table(["Waktu", "Line", "Shift", "Tgl produksi", "Qty", "Alasan", "Oleh"], log.map((cells) =>
+        row(cells.map(e), [4])).join(""), { numeric: [4], label: "Riwayat reject lot" });
+
+      return `${panel("Identitas", identity, { icon: areaTag, suffix: "material (QR)", actions: lotTools })}
+        ${panel("Data scan", `${scanning}<div class="lot-metrics">${lotMetrics}</div>`, {
+          icon: lotIcons.scan, suffix: "(Record 1) & saldo lot",
+        })}
+        ${panel("Pemakaian", usage, {
+          icon: demo.icons["robot-operations"], suffix: "dari robot per line (Record 2)", sectionAttrs: 'class="panel lot-usage"',
+        })}
+        ${panel("Input", `${rejectForm}<div class="reject-history">${history}</div>`, {
+          icon: lotIcons.edit, suffix: "reject carton (manual)",
+        })}`;
     }
 
     function wmsRows() {
-      const filter = filters["wms-upload"];
-      const displayDate = filter.date.split("-").reverse().join("/");
-      return state.wms.filter((record) => record[0] === displayDate && (!filter.status || record[9] === filter.status));
+      const { date, line, status } = filters["wms-upload"];
+      const displayDate = date.split("-").reverse().join("/");
+      const lotsOnLine = line ? new Set(demo.lots.filter((lot) => lot.lines.some(([lotLine]) => lotLine === line))
+        .map((lot) => lot.id)) : null;
+      const records = state.wms.filter((record) =>
+        record[0] === displayDate && (!lotsOnLine || lotsOnLine.has(record[4])) && (!status || record[9] === status));
+      return filterDashboardColumns(records, dashboardTables.wms.queries);
     }
 
-    const wmsColumns = ["Production date", "Material ID", "Material name", "Goods recipient", "No lot", "Weight/Qty", "Adj.", "UoM", "Remark", "Status"];
-
-    function wms() {
-      const visible = wmsRows();
-      const open = visible.filter((record) => record[9] === "Open").length;
-      const numeric = [5, 6];
-      const markup = visible.map((cells) => row(cells.map((value, index) => {
+    function wmsRow(cells, numeric) {
+      return row(cells.map((value, index) => {
         if (index === 4) return lotLink(value);
         if (index === 9) return statusBadge(value);
         return numeric.includes(index) ? num(Number(value)) : e(value);
-      }), numeric)).join("");
-      const actions = `<div class="actions">
-        <button type="button" class="button" data-action="adjust"${open ? "" : " disabled"}>Edit adjustment</button>
-        <button type="button" class="button" data-action="export"${visible.length ? "" : " disabled"}>Unduh CSV</button>
-        <button type="button" class="button primary" data-action="upload"${open ? "" : " disabled"}>Simulasi upload</button>
-      </div>`;
-      return `${filterBar({ status: true })}
-        ${metrics([
-          ["Baris open", num(open), "Siap disimulasikan", "amber"],
-          ["Total carton", num(visible.reduce((sum, record) => sum + Number(record[5]), 0)), "Weight/Qty · PC", "blue"],
-          ["Adjustment", num(visible.reduce((sum, record) => sum + Number(record[6]), 0)), "Penyesuaian · PC", "violet"],
-          ["Upload terakhir", e(state.lastUpload), "Waktu demo", "green", true],
-        ])}
-        ${panel("Summary Daily GI Consumption", table(wmsColumns, markup, { numeric, label: "Summary Daily GI Consumption" }), { note: `${num(visible.length)} baris pada filter ini`, actions, flush: true })}`;
+      }), numeric);
+    }
+
+    function wmsMetrics(records) {
+      const open = records.filter((record) => record[9] === "Open").length;
+      return metrics([
+        ["Baris Open", num(open), ""],
+        ["Total Carton", num(records.reduce((sum, record) => sum + Number(record[5]), 0)), "PLC (dummy) · UoM PC"],
+        ["Adjustment", num(records.reduce((sum, record) => sum + Number(record[6]), 0)), "Input operator"],
+        ["Upload terakhir", e(state.lastUpload), "", "green", true],
+      ]);
+    }
+
+    function wmsActions(records) {
+      const hasOpen = records.some((record) => record[9] === "Open");
+      return `<button type="button" class="button" data-action="adjust"${hasOpen ? "" : " disabled"}>Edit adjustment</button>
+        <button type="button" class="button" data-action="export"${records.length ? "" : " disabled"}>Unduh CSV</button>
+        <button type="button" class="button primary" data-action="upload"${hasOpen ? "" : " disabled"}>Simulasi upload</button>`;
+    }
+
+    function wms() {
+      const visible = wmsRows();
+      return `${filterBar({ line: true, areaLocked: true })}
+        <section class="panel wms-metrics" aria-label="Ringkasan WMS">
+          <div class="panel-body" id="wms-metrics">${wmsMetrics(visible)}</div>
+        </section>
+        ${dashboardTable("wms", `<div class="actions wms-actions" id="wms-actions">${wmsActions(visible)}</div>`)}`;
     }
 
     function masterTable() {
@@ -1406,17 +1677,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function render() {
       const [category, label, heading, description] = screens[activeScreen];
       const title = activeScreen === "lot-detail" ? `${heading} · ${activeEntry}` : heading;
-      const lotPicker = activeScreen === "lot-detail" ? field("Pilih lot", select("lot", demo.lots.map((lot) =>
-        [lot.id, `${lot.id} · ${lot.sku}`]), activeEntry, "data-lot"), "lot-picker") : "";
       const breadcrumb = document.querySelector("#breadcrumb");
       breadcrumb.innerHTML = `<span>${e(category)}</span><span aria-hidden="true">/</span><span>${e(label)}</span>`;
       document.title = `${title} | Carton Monitoring`;
       page.dataset.screen = activeScreen;
-      const dashboard = activeScreen === "consumption";
-      const headingMarkup = dashboard ? `<h1 class="visually-hidden" tabindex="-1">${e(title)}</h1>`
-        : `<div class="page-heading"><div><h1 tabindex="-1">${e(title)}</h1><p>${e(description)}</p></div>
-          ${lotPicker ? `<div class="actions"><a class="button" href="#consumption">← Dashboard</a>${lotPicker}</div>` : ""}</div>`;
-      page.innerHTML = `${headingMarkup}<div class="section-stack${dashboard ? " consumption-stack" : ""}">${views[activeScreen]()}</div>`;
+      const compact = ["consumption", "dashboard-managerial", "lot-detail", "robot-operations", "product-quality", "wms-upload"].includes(activeScreen);
+      const sectionClass = compact ? " dashboard-stack" : "";
+      const pageClass = { consumption: " consumption-stack", "lot-detail": " lot-stack", "robot-operations": " robot-stack", "product-quality": " quality-stack", "wms-upload": " wms-stack" }[activeScreen] ?? "";
+      const headingMarkup = compact ? `<h1 class="visually-hidden" tabindex="-1">${e(title)}</h1>`
+        : `<div class="page-heading"><div><h1 tabindex="-1">${e(title)}</h1><p>${e(description)}</p></div></div>`;
+      page.innerHTML = `${headingMarkup}<div class="section-stack${sectionClass}${pageClass}">${views[activeScreen]()}</div>`;
 
       for (const link of navigation.querySelectorAll("[data-screen], [data-master-tab]")) {
         const current = link.dataset.screen === activeScreen ||
@@ -1606,6 +1876,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           dashboardTables.lots.page = 1;
           dashboardTables.robots.page = 1;
         }
+        if (activeScreen === "robot-operations") dashboardTables.alarms.page = 1;
+        if (activeScreen === "product-quality") dashboardTables.quality.page = 1;
+        if (activeScreen === "wms-upload") dashboardTables.wms.page = 1;
         render();
         page.querySelector(`#${control.id}`)?.focus({ preventScroll: true });
       }
@@ -1622,10 +1895,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         dashboardTables.lots.page = 1;
         refreshDashboardTable("lots");
       }
-      if (control.matches("[data-robot-filter]")) {
-        dashboardTables.robots.queries[Number(control.dataset.robotFilter)] = control.value;
-        dashboardTables.robots.page = 1;
-        refreshDashboardTable("robots");
+      if (control.matches("[data-column-filter]")) {
+        const type = control.dataset.columnFilter;
+        dashboardTables[type].queries[Number(control.dataset.column)] = control.value;
+        dashboardTables[type].page = 1;
+        refreshDashboardTable(type);
+        if (type === "wms") {
+          const visible = wmsRows();
+          document.querySelector("#wms-metrics").innerHTML = wmsMetrics(visible);
+          document.querySelector("#wms-actions").innerHTML = wmsActions(visible);
+        }
       }
       if (control.form?.id === "reject-form") control.setCustomValidity("");
     });
